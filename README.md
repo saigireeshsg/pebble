@@ -17,22 +17,30 @@ Voice-first assessments for CBSE Grades 6–8. A teacher creates a short spoken 
 - Supabase: Postgres with row-level security, auth, storage (private `answers` bucket, public `question-media`)
 - Gemini (`gemini-3.8-flash`) for drafting, transcription and scoring. The API key is read server-side from Supabase Vault.
 
-## Run locally
+## Run it
 
 ```bash
-cp .env.example .env.local   # fill in the values
-npm install
-npm run dev
+docker compose up --build
 ```
+
+Open http://localhost:3000. No `.env` file or keys are needed to start: the app connects to the hosted demo database (its URL and publishable key are public by design) and shows the teacher and student screens with demo data. Sign up as a teacher, or use the demo logins given with the submission.
+
+AI features (writing questions, transcribing and scoring spoken answers, practice feedback) need a key and show "AI key not set" without one. To enable them, copy `.env.example` to `.env` and set `GEMINI_API_KEY`.
+
+Without Docker: `npm install && npm run dev`.
+
+Live: https://pebble-lemon.vercel.app
 
 ## Environment variables
 
+All optional. See `.env.example`.
+
 | Name | What |
 |---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_KEY` | Supabase publishable key |
-| `PROCESSING_SECRET` | Shared secret that lets the server call the scoring functions in the database |
-| `GEMINI_API_KEY` | Optional. If empty, the key is read from Supabase Vault |
-| `GEMINI_MODEL` | Optional. Defaults to `gemini-3.8-flash` |
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL. Defaults to the hosted demo project |
+| `NEXT_PUBLIC_SUPABASE_KEY` | Your Supabase publishable key. Defaults to the demo project's key |
+| `PROCESSING_SECRET` | Server-only secret for the database scoring functions |
+| `GEMINI_API_KEY` | Google Gemini key for question writing, transcription and scoring |
+| `GEMINI_MODEL` | Defaults to `gemini-3.8-flash` |
 
 The NCERT chapter list and the question bank used for practice are in `seed/`.
