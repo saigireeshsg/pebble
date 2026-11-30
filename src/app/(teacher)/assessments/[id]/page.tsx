@@ -193,13 +193,14 @@ function TestPanel({ a, qs, side, setSide }: { a: Assessment & { ncert_chapters:
 function StudentPanel({ att, name, qs, focus, delta, assessmentId, onClose }: { att: Att; name: string; qs: Q[]; focus?: string; delta: number | null; assessmentId: string; onClose: () => void }) {
   const [qid, setQid] = useState(focus || qs[0]?.id);
   const [urls, setUrls] = useState<Record<string, string>>({});
+  const [loaded, setLoaded] = useState(false);
   const x = att.answers.find((y) => y.question_id === qid);
   const q = qs.find((y) => y.id === qid);
   const overall = att.attempt_summaries?.overall_score ?? null;
   useEffect(() => {
     const paths = att.answers.map((y) => y.audio_path).filter((p): p is string => !!p);
     if (!paths.length) return;
-    supabase().storage.from("answers").createSignedUrls(paths, 3600).then(({ data }) => setUrls(Object.fromEntries((data || []).filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl]))));
+    supabase().storage.from("answers").createSignedUrls(paths, 3600).then(({ data }) => { setUrls(Object.fromEntries((data || []).filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl]))); setLoaded(true); });
   }, [att]);
   const url = x?.audio_path ? urls[x.audio_path] : undefined;
   const dims = Object.fromEntries((x?.ai?.scores || []).map((s) => [s.dimension, s.score]));
@@ -225,7 +226,7 @@ function StudentPanel({ att, name, qs, focus, delta, assessmentId, onClose }: { 
         {q && (
           <div className="space-y-3 border-t border-line p-4">
             <div className="flex items-start gap-2"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-500 text-xs font-extrabold text-white">{q.ord}</span><p className="text-sm font-bold leading-snug">{q.text}</p><span className="ml-auto rounded-[8px] px-2 py-0.5 text-sm font-extrabold" style={{ color: t.c, background: t.bg }}>{v ?? "–"}</span></div>
-            {url ? <audio key={url} controls src={url} className="w-full" /> : <p className="rounded-[10px] bg-canvas px-3 py-2 text-xs font-bold text-mute">{x?.audio_path ? "Loading recording…" : "No recording"}</p>}
+            {url ? <audio key={url} controls src={url} className="w-full" /> : <p className="rounded-[10px] bg-canvas px-3 py-2 text-xs font-bold text-mute">{x?.audio_path && !loaded ? "Loading recording…" : "No recording saved for this answer"}</p>}
             {x?.transcript && <p className="rounded-[12px] bg-canvas px-3 py-2.5 text-[15px] leading-relaxed">“{x.transcript}”</p>}
             <div className="space-y-1.5">
               {DIMENSIONS.map((d) => { const s = dims[d.id]; const tt = tone(s == null ? null : s * 25); return (
