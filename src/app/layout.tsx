@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Pebble",
-  description: "Voice-first viva assessments for Grades 6-8",
+  description: "Voice-first assessments for Grades 6-8",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#7c5cff" };
