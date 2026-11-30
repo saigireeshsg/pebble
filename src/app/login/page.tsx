@@ -14,6 +14,25 @@ const ERRORS: Record<string, string> = {
   "Invalid login credentials": "Email or password is incorrect.",
 };
 
+// Public demo accounts, shown on purpose so judges and visitors can try the app.
+const DEMO = { email: "priya30@gmail.com", password: "Teach1234!", phone: "98765 43210", pin: "2468" };
+
+function DemoLogins({ who, onTeacher }: { who: "teacher" | "student"; onTeacher: () => void }) {
+  return (
+    <div className="mt-6 rounded-2xl border border-dashed border-brand-200 bg-brand-50/60 p-4 text-sm">
+      <p className="font-extrabold text-brand-700">Try the demo</p>
+      {who === "teacher" ? (
+        <>
+          <p className="mt-1 font-semibold text-ink/70">Email <b className="select-all text-ink">{DEMO.email}</b><br />Password <b className="select-all text-ink">{DEMO.password}</b></p>
+          <button type="button" onClick={onTeacher} className="mt-3 h-10 w-full rounded-xl bg-white text-sm font-extrabold text-brand-700 shadow-sm">Fill demo teacher login</button>
+        </>
+      ) : (
+        <p className="mt-1 font-semibold text-ink/70">Parent's number <b className="select-all text-ink">{DEMO.phone}</b><br />Pick <b className="text-ink">Diya</b> or <b className="text-ink">Aarav</b>, PIN <b className="select-all text-ink">{DEMO.pin}</b></p>
+      )}
+    </div>
+  );
+}
+
 export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -110,6 +129,7 @@ export default function Login() {
 
           <Button type="submit" size="lg" loading={busy} className="mt-6 w-full">{mode === "signin" ? "Sign in" : "Create account"}</Button>
         </form>)}
+          <DemoLogins who={who} onTeacher={() => { setMode("signin"); setEmail(DEMO.email); setPassword(DEMO.password); setErr(null); }} />
         </div>
       </div>
     </div>
