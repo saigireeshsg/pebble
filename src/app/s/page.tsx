@@ -1,0 +1,69 @@
+"use client";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import clsx from "clsx";
+import { ChevronRight, LogOut } from "lucide-react";
+import { supabase } from "@/lib/supabase";
+import { getStudent, setStudent, StudentSession } from "@/lib/student";
+import { StudentLogin } from "@/components/StudentLogin";
+import { Logo } from "@/components/Logo";
+import { Avatar } from "@/components/ui";
+import { Tag } from "@/components/Overview";
+import { TopicBadge } from "@/lib/icons";
+import { fmtDate } from "@/lib/constants";
+import { MyGoal } from "@/components/MyGoal";
+
+type Task = { assessment_id: string; code: string; title: string; subject: string; due_at: string | null; questions: number; state: string; released: boolean };
+type Chain = { id: string; title: string; subject: string; chapter_title: string };
+
+export default function StudentHome() {
+  const [s, setS] = useState<StudentSession | null | undefined>(undefined);
+  const [home, setHome] = useState<{ student: { name: string; class_label: string }; tasks: Task[] } | null>(null);
+  const [chains, setChains] = useState<Chain[]>([]);
+  const [tab, setTab] = useState<"assigned" | "practice">("assigned");
+  const load = useCallback(async () => {
+    const cur = getStudent(); setS(cur); if (!cur) return;
+    const sb = supabase();
+    const { data, error } = await sb.rpc("student_home", { p_token: cur.token });
+    if (error) { setStudent(null); setS(null); return; }
+    setHome(data);
+    const grade = parseInt(data.student.class_label, 10);
+    const { data: c } = await sb.from("viva_bank_chains").select("id, title, subject, chapter_title").eq("grade", grade).order("subject");
+    setChains((c as Chain[]) || []);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  if (s === undefined) return null;
+  if (!s) return <div className="min-h-screen px-5 py-6"><div className="mb-8 flex justify-center"><Logo small /></div><StudentLogin onDone={load} /></div>;
+  const tasks = home?.tasks || [];
+  return (
+    <div className="mx-auto min-h-screen max-w-md px-5 py-6">
+      <div className="flex items-center justify-between"><Logo small /><button onClick={() => { setStudent(null); setS(null); setHome(null); }} className="flex items-center gap-1 text-sm font-bold text-mute"><LogOut className="h-4 w-4" /> Switch</button></div>
+      <div className="mt-5 flex items-center gap-3"><Avatar name={s.name} size={52} /><div><p className="text-xl font-extrabold">Hi {s.name.split(" ")[0]}</p><p className="text-sm font-bold text-mute">Class {home?.student.class_label}</p></div></div>
+      <MyGoal token={s.token} onPractice={() => setTab("practice")} />
+      <div className="mt-5 grid grid-cols-2 rounded-[12px] border border-line bg-white p-1">
+        {(["assigned", "practice"] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={clsx("h-10 rounded-[9px] text-sm font-bold", tab === t ? "bg-ink text-white" : "text-mute")}>{t === "assigned" ? "Assigned" : "Practice"}</button>)}
+      </div>
+      <div className="mt-4 space-y-2">
+        {tab === "assigned" && (!home ? <div className="h-20 animate-pulse rounded-[14px] bg-white" /> : tasks.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">Nothing assigned yet.</p> : tasks.map((t) => {
+          const open = t.state === "not_started" || t.state === "in_progress";
+          const href = open ? `/s/viva/${t.code}` : t.released ? `/s/result/${t.assessment_id}` : null;
+          const body = (
+            <div className="flex items-center gap-3 rounded-[14px] border border-line bg-white p-3.5">
+              <TopicBadge title={t.title} subject={t.subject} size={42} />
+              <div className="min-w-0 flex-1"><p className="truncate font-bold">{t.title}</p>
+                <div className="mt-1">{open ? <Tag tone="amber">Due {fmtDate(t.due_at)}</Tag> : t.released ? <Tag tone="green">Results ready</Tag> : t.state === "submitted" ? <Tag tone="brand">Submitted</Tag> : t.state === "upcoming" ? <Tag>Opens soon</Tag> : <Tag>Closed</Tag>}</div></div>
+              {href && <ChevronRight className="h-5 w-5 text-mute" />}
+            </div>);
+          return href ? <Link key={t.assessment_id} href={href}>{body}</Link> : <div key={t.assessment_id}>{body}</div>;
+        }))}
+        {tab === "practice" && (chains.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">No practice sets yet.</p> : chains.map((c) => (
+          <Link key={c.id} href={`/s/practice/${c.id}`} className="flex items-center gap-3 rounded-[14px] border border-line bg-white p-3.5">
+            <TopicBadge title={c.chapter_title} subject={c.subject} size={42} />
+            <div className="min-w-0 flex-1"><p className="truncate font-bold">{c.title}</p><p className="truncate text-xs font-bold text-mute">{c.subject} · {c.chapter_title}</p></div>
+            <ChevronRight className="h-5 w-5 text-mute" />
+          </Link>)))}
+      </div>
+    </div>
+  );
+}

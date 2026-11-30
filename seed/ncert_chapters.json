@@ -1,0 +1,2341 @@
+[
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 1,
+  "title": "The Wonderful World of Science",
+  "key_terms": [
+   "observation",
+   "question",
+   "prediction",
+   "experiment",
+   "curiosity"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 2,
+  "title": "Diversity in the Living World",
+  "key_terms": [
+   "diversity",
+   "habitat",
+   "adaptation",
+   "herbs",
+   "shrubs",
+   "trees",
+   "taproot",
+   "fibrous root"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 3,
+  "title": "Mindful Eating: A Path to a Healthy Body",
+  "key_terms": [
+   "nutrients",
+   "carbohydrates",
+   "proteins",
+   "fats",
+   "vitamins",
+   "minerals",
+   "roughage",
+   "balanced diet",
+   "deficiency disease"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 4,
+  "title": "Exploring Magnets",
+  "key_terms": [
+   "magnetic material",
+   "non-magnetic material",
+   "north pole",
+   "south pole",
+   "attraction",
+   "repulsion",
+   "compass"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 5,
+  "title": "Measurement of Length and Motion",
+  "key_terms": [
+   "standard unit",
+   "metre",
+   "SI unit",
+   "linear motion",
+   "circular motion",
+   "periodic motion"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 6,
+  "title": "Materials Around Us",
+  "key_terms": [
+   "properties",
+   "transparent",
+   "translucent",
+   "opaque",
+   "soluble",
+   "insoluble",
+   "lustre",
+   "hardness"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 7,
+  "title": "Temperature and its Measurement",
+  "key_terms": [
+   "temperature",
+   "thermometer",
+   "degree Celsius",
+   "clinical thermometer",
+   "laboratory thermometer"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 8,
+  "title": "A Journey through States of Water",
+  "key_terms": [
+   "solid",
+   "liquid",
+   "gas",
+   "evaporation",
+   "condensation",
+   "melting",
+   "freezing",
+   "water cycle"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 9,
+  "title": "Methods of Separation in Everyday Life",
+  "key_terms": [
+   "handpicking",
+   "threshing",
+   "winnowing",
+   "sieving",
+   "sedimentation",
+   "decantation",
+   "filtration",
+   "evaporation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 10,
+  "title": "Living Creatures: Exploring their Characteristics",
+  "key_terms": [
+   "living",
+   "non-living",
+   "growth",
+   "respiration",
+   "stimulus",
+   "reproduction",
+   "life cycle"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 11,
+  "title": "Nature's Treasures",
+  "key_terms": [
+   "natural resources",
+   "renewable",
+   "non-renewable",
+   "air",
+   "water",
+   "soil",
+   "fossil fuels",
+   "conservation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 12,
+  "title": "Beyond Earth",
+  "key_terms": [
+   "star",
+   "constellation",
+   "solar system",
+   "planet",
+   "Moon",
+   "satellite",
+   "asteroid"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 1,
+  "title": "The Ever-Evolving World of Science",
+  "key_terms": [
+   "scientific method",
+   "observation",
+   "evidence",
+   "curiosity"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 2,
+  "title": "Exploring Substances: Acidic, Basic, and Neutral",
+  "key_terms": [
+   "acid",
+   "base",
+   "neutral",
+   "indicator",
+   "litmus",
+   "turmeric",
+   "neutralisation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 3,
+  "title": "Electricity: Circuits and their Components",
+  "key_terms": [
+   "electric cell",
+   "battery",
+   "circuit",
+   "switch",
+   "conductor",
+   "insulator",
+   "circuit symbol",
+   "filament"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 4,
+  "title": "The World of Metals and Non-metals",
+  "key_terms": [
+   "metal",
+   "non-metal",
+   "lustrous",
+   "malleable",
+   "ductile",
+   "sonorous",
+   "conductor"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 5,
+  "title": "Changes Around Us: Physical and Chemical",
+  "key_terms": [
+   "physical change",
+   "chemical change",
+   "reversible",
+   "irreversible",
+   "rusting",
+   "galvanisation",
+   "crystallisation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 6,
+  "title": "Adolescence: A Stage of Growth and Change",
+  "key_terms": [
+   "adolescence",
+   "puberty",
+   "hormones",
+   "hygiene",
+   "nutrition",
+   "emotional change"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 7,
+  "title": "Heat Transfer in Nature",
+  "key_terms": [
+   "conduction",
+   "convection",
+   "radiation",
+   "sea breeze",
+   "land breeze",
+   "insulator"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 8,
+  "title": "Measurement of Time and Motion",
+  "key_terms": [
+   "time period",
+   "pendulum",
+   "speed",
+   "distance",
+   "uniform motion",
+   "non-uniform motion"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 9,
+  "title": "Life Processes in Animals",
+  "key_terms": [
+   "digestion",
+   "alimentary canal",
+   "saliva",
+   "stomach",
+   "small intestine",
+   "villi",
+   "absorption",
+   "large intestine",
+   "respiration"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 10,
+  "title": "Life Processes in Plants",
+  "key_terms": [
+   "photosynthesis",
+   "chlorophyll",
+   "stomata",
+   "xylem",
+   "phloem",
+   "transpiration",
+   "respiration"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 11,
+  "title": "Light: Shadows and Reflections",
+  "key_terms": [
+   "luminous",
+   "opaque",
+   "transparent",
+   "shadow",
+   "reflection",
+   "plane mirror",
+   "pinhole camera"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 12,
+  "title": "Earth, Moon, and the Sun",
+  "key_terms": [
+   "rotation",
+   "revolution",
+   "axis",
+   "day and night",
+   "phases of the Moon",
+   "eclipse"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 1,
+  "title": "Exploring the Investigative World of Science",
+  "key_terms": [
+   "hypothesis",
+   "variable",
+   "fair test",
+   "data",
+   "conclusion"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 2,
+  "title": "The Invisible Living World: Beyond Our Naked Eye",
+  "key_terms": [
+   "microorganism",
+   "bacteria",
+   "fungi",
+   "protozoa",
+   "algae",
+   "virus",
+   "fermentation",
+   "microscope"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 3,
+  "title": "Health: The Ultimate Treasure",
+  "key_terms": [
+   "health",
+   "communicable disease",
+   "non-communicable disease",
+   "pathogen",
+   "vaccination",
+   "immunity",
+   "hygiene"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 4,
+  "title": "Electricity: Magnetic and Heating Effects",
+  "key_terms": [
+   "electric current",
+   "heating effect",
+   "magnetic effect",
+   "electromagnet",
+   "fuse"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 5,
+  "title": "Exploring Forces",
+  "key_terms": [
+   "force",
+   "push",
+   "pull",
+   "contact force",
+   "non-contact force",
+   "friction",
+   "gravitational force",
+   "magnetic force"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 6,
+  "title": "Pressure, Winds, Storms and Cyclones",
+  "key_terms": [
+   "pressure",
+   "atmospheric pressure",
+   "wind",
+   "low pressure",
+   "thunderstorm",
+   "cyclone"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 7,
+  "title": "Particulate Nature of Matter",
+  "key_terms": [
+   "particles",
+   "interparticle space",
+   "interparticle attraction",
+   "states of matter",
+   "diffusion"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 8,
+  "title": "Nature of Matter: Elements, Compounds and Mixtures",
+  "key_terms": [
+   "element",
+   "compound",
+   "mixture",
+   "atom",
+   "molecule",
+   "pure substance",
+   "symbol"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 9,
+  "title": "The Amazing World of Solutes, Solvents and Solutions",
+  "key_terms": [
+   "solute",
+   "solvent",
+   "solution",
+   "solubility",
+   "saturated solution",
+   "concentration"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 10,
+  "title": "Light: Mirrors and Lenses",
+  "key_terms": [
+   "reflection",
+   "refraction",
+   "concave",
+   "convex",
+   "focus",
+   "image",
+   "magnification"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 11,
+  "title": "Keeping Time with the Skies",
+  "key_terms": [
+   "Sun",
+   "Moon",
+   "calendar",
+   "lunar month",
+   "solar year",
+   "constellation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 12,
+  "title": "How Nature Works in Harmony",
+  "key_terms": [
+   "ecosystem",
+   "food chain",
+   "food web",
+   "producer",
+   "consumer",
+   "decomposer",
+   "interdependence"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Science",
+  "book": "Curiosity",
+  "part": null,
+  "number": 13,
+  "title": "Our Home: Earth, a Unique Life Sustaining Planet",
+  "key_terms": [
+   "atmosphere",
+   "biosphere",
+   "habitable zone",
+   "water",
+   "ozone layer",
+   "conservation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 1,
+  "title": "Patterns in Mathematics",
+  "key_terms": [
+   "number pattern",
+   "sequence",
+   "triangular numbers",
+   "square numbers"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 2,
+  "title": "Lines and Angles",
+  "key_terms": [
+   "point",
+   "line",
+   "ray",
+   "line segment",
+   "angle",
+   "vertex",
+   "right angle",
+   "acute angle",
+   "obtuse angle"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 3,
+  "title": "Number Play",
+  "key_terms": [
+   "digits",
+   "place value",
+   "palindrome",
+   "estimation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 4,
+  "title": "Data Handling and Presentation",
+  "key_terms": [
+   "data",
+   "tally marks",
+   "pictograph",
+   "bar graph",
+   "scale"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 5,
+  "title": "Prime Time",
+  "key_terms": [
+   "factor",
+   "multiple",
+   "prime",
+   "composite",
+   "co-prime",
+   "divisibility rules"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 6,
+  "title": "Perimeter and Area",
+  "key_terms": [
+   "perimeter",
+   "area",
+   "square unit",
+   "rectangle",
+   "square"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 7,
+  "title": "Fractions",
+  "key_terms": [
+   "numerator",
+   "denominator",
+   "equivalent fractions",
+   "unit fraction",
+   "mixed fraction"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 8,
+  "title": "Playing with Constructions",
+  "key_terms": [
+   "compass",
+   "ruler",
+   "circle",
+   "radius",
+   "construction"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 9,
+  "title": "Symmetry",
+  "key_terms": [
+   "line of symmetry",
+   "reflection symmetry",
+   "rotational symmetry"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": null,
+  "number": 10,
+  "title": "The Other Side of Zero",
+  "key_terms": [
+   "integers",
+   "negative numbers",
+   "number line",
+   "opposite numbers"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 1,
+  "title": "Large Numbers Around Us",
+  "key_terms": [
+   "lakh",
+   "crore",
+   "place value",
+   "Indian system",
+   "international system",
+   "estimation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 2,
+  "title": "Arithmetic Expressions",
+  "key_terms": [
+   "expression",
+   "value",
+   "brackets",
+   "terms",
+   "order of operations"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 3,
+  "title": "A Peek Beyond the Point",
+  "key_terms": [
+   "decimal",
+   "tenths",
+   "hundredths",
+   "decimal place value"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 4,
+  "title": "Expressions using Letter-Numbers",
+  "key_terms": [
+   "letter-number",
+   "variable",
+   "algebraic expression",
+   "formula"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 5,
+  "title": "Parallel and Intersecting Lines",
+  "key_terms": [
+   "parallel lines",
+   "intersecting lines",
+   "transversal",
+   "corresponding angles",
+   "alternate angles"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 6,
+  "title": "Number Play",
+  "key_terms": [
+   "parity",
+   "even",
+   "odd",
+   "number patterns"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 7,
+  "title": "A Tale of Three Intersecting Lines",
+  "key_terms": [
+   "triangle",
+   "sides",
+   "angles",
+   "angle sum property",
+   "triangle inequality"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 8,
+  "title": "Working with Fractions",
+  "key_terms": [
+   "multiplication of fractions",
+   "division of fractions",
+   "reciprocal"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 1,
+  "title": "Geometric Twins",
+  "key_terms": [
+   "congruence",
+   "congruent triangles",
+   "SSS",
+   "SAS",
+   "ASA"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 2,
+  "title": "Operations with Integers",
+  "key_terms": [
+   "integers",
+   "addition",
+   "subtraction",
+   "multiplication",
+   "division",
+   "sign rules"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 3,
+  "title": "Finding Common Ground",
+  "key_terms": [
+   "common factor",
+   "common multiple",
+   "HCF",
+   "LCM"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 4,
+  "title": "Another Peek Beyond the Point",
+  "key_terms": [
+   "decimal multiplication",
+   "decimal division"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 5,
+  "title": "Connecting the Dots...",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 6,
+  "title": "Constructions and Tilings",
+  "key_terms": [
+   "construction",
+   "tiling",
+   "tessellation",
+   "regular polygon"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 7,
+  "title": "Finding the Unknown",
+  "key_terms": [
+   "unknown",
+   "equation",
+   "solving",
+   "balance"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 1,
+  "title": "A Square and A Cube",
+  "key_terms": [
+   "square number",
+   "cube number",
+   "square root",
+   "cube root"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 2,
+  "title": "Power Play",
+  "key_terms": [
+   "exponent",
+   "power",
+   "base",
+   "laws of exponents"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 3,
+  "title": "A Story of Numbers",
+  "key_terms": [
+   "number systems",
+   "numerals",
+   "place value"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 4,
+  "title": "Quadrilaterals",
+  "key_terms": [
+   "parallelogram",
+   "rhombus",
+   "rectangle",
+   "square",
+   "trapezium",
+   "diagonal"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 5,
+  "title": "Number Play",
+  "key_terms": [
+   "divisibility",
+   "number patterns"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 6,
+  "title": "We Distribute, Yet Things Multiply",
+  "key_terms": [
+   "distributive property",
+   "expansion",
+   "algebraic identity"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 1,
+  "number": 7,
+  "title": "Proportional Reasoning-1",
+  "key_terms": [
+   "ratio",
+   "proportion",
+   "unitary method"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 1,
+  "title": "Fractions in Disguise",
+  "key_terms": [
+   "percentage",
+   "fraction",
+   "decimal"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 2,
+  "title": "The Baudhayana-Pythagoras Theorem",
+  "key_terms": [
+   "right triangle",
+   "hypotenuse",
+   "Pythagorean triple"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 3,
+  "title": "Proportional Reasoning-2",
+  "key_terms": [
+   "direct proportion",
+   "inverse proportion"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 4,
+  "title": "Exploring Some Geometric Themes",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 5,
+  "title": "Tales by Dots and Lines",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 6,
+  "title": "Algebra Play",
+  "key_terms": [
+   "algebraic expression",
+   "number puzzles"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Maths",
+  "book": "Ganita Prakash",
+  "part": 2,
+  "number": 7,
+  "title": "Area",
+  "key_terms": [
+   "area",
+   "parallelogram",
+   "trapezium",
+   "polygon"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 1,
+  "title": "Locating Places on the Earth",
+  "key_terms": [
+   "map",
+   "globe",
+   "latitude",
+   "longitude",
+   "equator",
+   "prime meridian"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 2,
+  "title": "Oceans and Continents",
+  "key_terms": [
+   "continent",
+   "ocean"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 3,
+  "title": "Landforms and Life",
+  "key_terms": [
+   "mountain",
+   "plateau",
+   "plain"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 4,
+  "title": "Timeline and Sources of History",
+  "key_terms": [
+   "timeline",
+   "BCE",
+   "CE",
+   "sources",
+   "archaeology"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 5,
+  "title": "India, That Is Bharat",
+  "key_terms": [
+   "Bharata",
+   "names of India"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 6,
+  "title": "The Beginnings of Indian Civilisation",
+  "key_terms": [
+   "Harappan civilisation",
+   "Indus",
+   "Sarasvati",
+   "city planning"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 7,
+  "title": "India's Cultural Roots",
+  "key_terms": [
+   "Vedas",
+   "Buddhism",
+   "Jainism"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 8,
+  "title": "Unity in Diversity",
+  "key_terms": [
+   "diversity",
+   "unity",
+   "festivals",
+   "languages"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 9,
+  "title": "Family and Community",
+  "key_terms": [
+   "family",
+   "community",
+   "cooperation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 10,
+  "title": "Grassroots Democracy - Part 1: Governance",
+  "key_terms": [
+   "governance",
+   "democracy",
+   "legislature",
+   "executive",
+   "judiciary"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 11,
+  "title": "Grassroots Democracy - Part 2: Local Government in Rural Areas",
+  "key_terms": [
+   "gram sabha",
+   "gram panchayat",
+   "panchayati raj"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 12,
+  "title": "Grassroots Democracy - Part 3: Local Government in Urban Areas",
+  "key_terms": [
+   "municipality",
+   "municipal corporation",
+   "ward"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 13,
+  "title": "The Value of Work",
+  "key_terms": [
+   "economic activity",
+   "non-economic activity",
+   "paid work",
+   "unpaid work"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": null,
+  "number": 14,
+  "title": "Economic Activities Around Us",
+  "key_terms": [
+   "primary sector",
+   "secondary sector",
+   "tertiary sector"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 1,
+  "title": "Geographical Diversity of India",
+  "key_terms": [
+   "Himalayas",
+   "plains",
+   "plateau",
+   "desert",
+   "coast",
+   "islands"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 2,
+  "title": "Understanding the Weather",
+  "key_terms": [
+   "weather",
+   "temperature",
+   "humidity",
+   "rainfall",
+   "wind",
+   "air pressure"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 3,
+  "title": "Climates of India",
+  "key_terms": [
+   "climate",
+   "monsoon",
+   "seasons"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 4,
+  "title": "New Beginnings: Cities and States",
+  "key_terms": [
+   "mahajanapadas",
+   "cities",
+   "states"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 5,
+  "title": "The Rise of Empires",
+  "key_terms": [
+   "empire",
+   "Magadha",
+   "Maurya"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 6,
+  "title": "The Age of Reorganisation",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 7,
+  "title": "The Gupta Era: An Age of Tireless Creativity",
+  "key_terms": [
+   "Gupta empire",
+   "art",
+   "science",
+   "literature"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 8,
+  "title": "How the Land Becomes Sacred",
+  "key_terms": [
+   "pilgrimage",
+   "sacred geography",
+   "tirtha"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 9,
+  "title": "From the Rulers to the Ruled: Types of Governments",
+  "key_terms": [
+   "monarchy",
+   "democracy",
+   "government"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 10,
+  "title": "The Constitution of India: An Introduction",
+  "key_terms": [
+   "constitution",
+   "Preamble",
+   "fundamental rights",
+   "fundamental duties"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 11,
+  "title": "From Barter to Money",
+  "key_terms": [
+   "barter",
+   "double coincidence of wants",
+   "money",
+   "coins",
+   "digital payment"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 12,
+  "title": "Understanding Markets",
+  "key_terms": [
+   "market",
+   "buyer",
+   "seller",
+   "demand",
+   "supply",
+   "price"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 2,
+  "number": null,
+  "title": "The Story of Indian Farming",
+  "key_terms": [
+   "agriculture",
+   "crops",
+   "irrigation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 2,
+  "number": null,
+  "title": "India and Her Neighbours",
+  "key_terms": [
+   "neighbouring countries"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 2,
+  "number": null,
+  "title": "India, a Home to Many",
+  "key_terms": [
+   "diversity",
+   "migration"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 2,
+  "number": null,
+  "title": "Infrastructure: Engine of India's Development",
+  "key_terms": [
+   "infrastructure",
+   "roads",
+   "railways",
+   "energy"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 1,
+  "title": "Natural Resources and Their Use",
+  "key_terms": [
+   "natural resources",
+   "renewable",
+   "non-renewable",
+   "conservation"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 2,
+  "title": "Reshaping India's Political Map",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 3,
+  "title": "The Rise of the Marathas",
+  "key_terms": [
+   "Marathas",
+   "Shivaji"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 4,
+  "title": "The Colonial Era in India",
+  "key_terms": [
+   "colonialism",
+   "East India Company"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 5,
+  "title": "Universal Franchise and India's Electoral System",
+  "key_terms": [
+   "universal adult franchise",
+   "election",
+   "Election Commission",
+   "voting"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 6,
+  "title": "The Parliamentary System: Legislature and Executive",
+  "key_terms": [
+   "Parliament",
+   "Lok Sabha",
+   "Rajya Sabha",
+   "Prime Minister",
+   "legislature",
+   "executive"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "Social Science",
+  "book": "Exploring Society: India and Beyond",
+  "part": 1,
+  "number": 7,
+  "title": "Factors of Production",
+  "key_terms": [
+   "land",
+   "labour",
+   "capital",
+   "entrepreneurship"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 1,
+  "title": "A Bottle of Dew",
+  "key_terms": [
+   "Fables and Folk Tales"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 2,
+  "title": "The Raven and the Fox",
+  "key_terms": [
+   "Fables and Folk Tales"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 3,
+  "title": "Rama to the Rescue",
+  "key_terms": [
+   "Fables and Folk Tales"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 4,
+  "title": "The Unlikely Best Friends",
+  "key_terms": [
+   "Friendship"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 5,
+  "title": "A Friend's Prayer",
+  "key_terms": [
+   "Friendship"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 6,
+  "title": "The Chair",
+  "key_terms": [
+   "Friendship"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 7,
+  "title": "Neem Baba",
+  "key_terms": [
+   "Nurturing Nature"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 8,
+  "title": "What a Bird Thought",
+  "key_terms": [
+   "Nurturing Nature"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 9,
+  "title": "Spices That Heal Us",
+  "key_terms": [
+   "Nurturing Nature"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 10,
+  "title": "Change of Heart",
+  "key_terms": [
+   "Sports and Wellness"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 11,
+  "title": "The Winner",
+  "key_terms": [
+   "Sports and Wellness"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 12,
+  "title": "Yoga: A Way of Life",
+  "key_terms": [
+   "Sports and Wellness"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 13,
+  "title": "Hamara Bharat: Incredible India!",
+  "key_terms": [
+   "Culture and Tradition"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 14,
+  "title": "The Kites",
+  "key_terms": [
+   "Culture and Tradition"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 15,
+  "title": "Ila Sachani",
+  "key_terms": [
+   "Culture and Tradition"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 6,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": 16,
+  "title": "National War Memorial",
+  "key_terms": [
+   "Culture and Tradition"
+  ],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "The Day the River Spoke",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Try Again",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Three Days to See",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "A Funny Man",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Say the Right Thing",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Paper Boats",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "The Tunnel",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Travel",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Conquering the Summit",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 7,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Rani Abbakka",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "The Wit that Won Hearts",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "A Concrete Example",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Wisdom Paves the Way",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "A Tale of Valour",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Somebody's Mother",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "The Case of the Fifth Word",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "The Magic Brush of Dreams",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Spectacular Wonders",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "The Cherry Tree",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Harvest Hymn",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Waiting for the Rain",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Feathered Friend",
+  "key_terms": [],
+  "title_verified": true
+ },
+ {
+  "board": "CBSE",
+  "grade": 8,
+  "subject": "English",
+  "book": "Poorvi",
+  "part": null,
+  "number": null,
+  "title": "Magnifying Glass",
+  "key_terms": [],
+  "title_verified": true
+ }
+]

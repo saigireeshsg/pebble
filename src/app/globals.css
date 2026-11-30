@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --color-brand-50: #f2efff;
+  --color-brand-100: #e8e3ff;
+  --color-brand-200: #dcd3ff;
+  --color-brand-300: #c2b3ff;
+  --color-brand-400: #9d85ff;
+  --color-brand-500: #7c5cff;
+  --color-brand-600: #6a48f0;
+  --color-brand-700: #5a3fe0;
+  --color-brand-800: #4630b0;
+  --color-ink: #17152b;
+  --color-canvas: #f7f6fb;
+  --color-line: #ecebf3;
+  --color-mute: #6e6a85;
+}
+
+html, body { background: var(--color-canvas); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+@keyframes pop { 0% { transform: scale(.96); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+.animate-pop { animation: pop .18s ease-out; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(124,92,255,.45) } 70% { box-shadow: 0 0 0 18px rgba(124,92,255,0) } 100% { box-shadow: 0 0 0 0 rgba(124,92,255,0) } }
+.pulse-ring { animation: pulse-ring 1.6s infinite; }
+.font-black { font-weight: 800; }
+.font-extrabold { font-weight: 700; }

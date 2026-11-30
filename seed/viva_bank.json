@@ -1,0 +1,1409 @@
+[
+ {
+  "id": "SCI7-09-A",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": "Life Processes in Animals",
+  "title": "Journey of a slice of bread",
+  "type": "Describe image or diagram",
+  "image": "Labelled diagram of the human digestive system (NCERT Grade 7 Curiosity, Life Processes in Animals)",
+  "misconceptions": [
+   "Food passes through the liver",
+   "Digestion happens only in the stomach",
+   "The small intestine is called small because it is short (it is narrow but the longest part)",
+   "The large intestine digests most food"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Look at the diagram of the human digestive system. Name the parts that food passes through, in order, from the mouth to the end.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Mouth, food pipe (oesophagus), stomach, small intestine, large intestine, rectum, anus",
+     "Liver and pancreas add juices but food does not pass through them"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "You eat a slice of bread. Explain what happens to it in your mouth and in your stomach.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Teeth chew it into small pieces; tongue mixes it with saliva",
+     "Saliva starts breaking starch into sugar, which is why bread tastes sweet if chewed long",
+     "Stomach churns food with acid and digestive juices; protein digestion begins"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "What is the work of the small intestine? Why do you think it is so long?",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Completes digestion using juices from the liver (bile), pancreas and intestine wall",
+     "Absorbs digested food into the blood",
+     "Its great length and finger-like villi give a large surface for absorption"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "What does the large intestine do? What might happen to a person if it did not work properly?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Absorbs water and some salts from undigested food",
+     "Forms and stores solid waste until it leaves the body",
+     "Problems: loose motions and loss of water (dehydration), or constipation"
+    ]
+   },
+   {
+    "order": 5,
+    "text": "A friend says, 'If I swallow food without chewing, my stomach will do all the work anyway.' Do you agree? Explain using what you have learned.",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Disagree: chewing breaks food into small pieces so juices act faster",
+     "Starch digestion starts in the mouth with saliva",
+     "Unchewed food is harder to digest and can cause discomfort or indigestion"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI7-09-B",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": "Life Processes in Animals",
+  "title": "How we breathe",
+  "type": "Explain concept",
+  "image": null,
+  "misconceptions": [
+   "Breathing and respiration are the same",
+   "We breathe out only carbon dioxide"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is the difference between breathing and respiration?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Breathing: taking air in and out of the lungs",
+     "Respiration: using oxygen in cells to release energy from food"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Explain what happens to your chest and diaphragm when you breathe in and breathe out.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Breathing in: ribs move up and out, diaphragm moves down, chest space increases, air rushes in",
+     "Breathing out: the reverse; air is pushed out"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "After running a race, you breathe faster. Why does your body do this?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Muscles need more energy, so more oxygen",
+     "Faster breathing supplies oxygen and removes extra carbon dioxide"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI7-03-A",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": "Electricity: Circuits and their Components",
+  "title": "Why won't the torch glow?",
+  "type": "Describe image or diagram",
+  "image": "Circuit diagram with a cell, an open switch, a bulb and wires (NCERT Grade 7 Curiosity, Electricity chapter)",
+  "misconceptions": [
+   "The bulb uses up the current",
+   "One wire from the cell is enough",
+   "Any material lets current flow"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Look at the circuit diagram. Name each component and say what its symbol stands for.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Cell or battery, switch, bulb, connecting wires",
+     "Long and short lines show the cell's positive and negative ends"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "The switch in the diagram is open. Explain why the bulb does not glow.",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "The circuit is incomplete (open)",
+     "Current flows only through a closed path from one end of the cell to the other"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "If one wire is replaced by a plastic ruler, will the bulb glow? Why?",
+    "bloom": "Apply",
+    "time_sec": 60,
+    "key_points": [
+     "No: plastic is an insulator",
+     "Metals like copper are conductors and let current flow"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "Your torch suddenly stops working. What would you check, in what order, and why?",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Cells: dead or inserted the wrong way",
+     "Bulb: filament broken (fused)",
+     "Switch or loose contacts that break the circuit"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI7-10-A",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": "Life Processes in Plants",
+  "title": "How a leaf makes food",
+  "type": "Describe image or diagram",
+  "image": "Diagram of a leaf with sunlight, carbon dioxide entering and oxygen leaving (NCERT Grade 7 Curiosity, Life Processes in Plants)",
+  "misconceptions": [
+   "Plants eat soil",
+   "Plants do not respire",
+   "Only sunlight is needed to make food"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Using the diagram, name what a plant needs to make its own food.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Sunlight, water, carbon dioxide",
+     "Chlorophyll (green pigment) in leaves"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Explain how water from the soil reaches the leaves.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Roots absorb water and minerals",
+     "Xylem tubes carry water up the stem",
+     "Loss of water from leaves (transpiration) helps pull water up"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "A potted plant is kept in a dark cupboard for a week. Why does it become pale and weak?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "No sunlight, so no photosynthesis",
+     "Stored food gets used up; the plant cannot make more"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "Someone says, 'Plants get their food from the soil.' Do you agree? Explain.",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Disagree: soil gives water and minerals",
+     "Food (sugar and starch) is made in the leaves by photosynthesis"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI7-05-A",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": "Changes Around Us: Physical and Chemical",
+  "title": "Rusting gates",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "Every irreversible change is chemical",
+   "Rust is just dirt on iron"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is the difference between a physical change and a chemical change?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Physical: no new substance forms; often reversible",
+     "Chemical: a new substance forms; signs include gas, colour change, heat or light"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Is melting ice a physical or a chemical change? What about burning paper? Explain both.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Melting ice: physical, water can freeze back",
+     "Burning paper: chemical, ash and gases are new substances"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why does an iron gate rust faster in Mumbai than in Jaipur?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Rusting needs both oxygen and water (moisture)",
+     "Mumbai is humid and near the sea; salty air speeds up rusting"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "Suggest two ways to protect a bicycle from rusting and explain why each works.",
+    "bloom": "Create",
+    "time_sec": 90,
+    "key_points": [
+     "Paint, oil or grease it",
+     "Galvanise (zinc coating)",
+     "Each keeps air and moisture away from the iron"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI7-02-A",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": "Exploring Substances: Acidic, Basic, and Neutral",
+  "title": "Kitchen chemistry",
+  "type": "Explain concept",
+  "image": null,
+  "misconceptions": [
+   "All acids are dangerous",
+   "Tasting is a safe way to test"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What are acidic, basic and neutral substances? Give one example of each from your kitchen.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Acidic: lemon juice, vinegar, curd",
+     "Basic: baking soda, soap solution",
+     "Neutral: pure water, sugar solution"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "How can you find out whether a liquid is acidic or basic without tasting it?",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Use an indicator: litmus, turmeric or china rose",
+     "Example: blue litmus turns red in acid; turmeric turns red in a base"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why is a person with acidity given an antacid?",
+    "bloom": "Apply",
+    "time_sec": 60,
+    "key_points": [
+     "Extra acid in the stomach",
+     "An antacid is a mild base that neutralises the acid"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "An ant bites you. What would you put on the bite and why?",
+    "bloom": "Apply",
+    "time_sec": 60,
+    "key_points": [
+     "Ant bite injects an acid (formic acid)",
+     "A base like baking soda paste neutralises it"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI7-12-A",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": "Earth, Moon, and the Sun",
+  "title": "The changing Moon",
+  "type": "Describe image or diagram",
+  "image": "Diagram of the Moon's positions around the Earth with the Sun on one side (NCERT Grade 7 Curiosity, Earth, Moon, and the Sun)",
+  "misconceptions": [
+   "The Moon's phases are caused by the Earth's shadow",
+   "The Moon gives out its own light"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Why do we have day and night?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Earth rotates on its axis about once every 24 hours",
+     "The half facing the Sun has day; the other half has night"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Using the diagram, explain why the Moon seems to change its shape during a month.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "The Moon does not make its own light; it reflects sunlight",
+     "As it goes around the Earth we see different parts of its lit half",
+     "One cycle takes about a month (about 29.5 days)"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "What is a solar eclipse? Why doesn't one happen every month?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "The Moon comes between the Sun and the Earth and its shadow falls on Earth",
+     "The Moon's path is slightly tilted, so the three line up only sometimes"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI6-03-A",
+  "grade": 6,
+  "subject": "Science",
+  "chapter": "Mindful Eating: A Path to a Healthy Body",
+  "title": "The balanced tiffin",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "Fat is always bad",
+   "Eating more food always means eating healthy"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Name the main nutrients in our food and one food rich in each.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Carbohydrates (rice, roti), proteins (dal, eggs), fats (ghee, nuts)",
+     "Vitamins and minerals (fruits, vegetables), plus roughage and water"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "A school lunch has only rice and potato curry. What is missing for a balanced meal?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Mostly carbohydrates",
+     "Missing protein (dal, paneer, egg), vitamins and minerals (vegetables, fruit) and roughage"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why might a child who eats mostly chips and soft drinks feel tired and fall ill often?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Too much fat, salt and sugar",
+     "Too little protein, vitamins and minerals; can lead to deficiency diseases"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "Plan a balanced tiffin for one day using foods available at home, and explain your choices.",
+    "bloom": "Create",
+    "time_sec": 90,
+    "key_points": [
+     "Includes each nutrient group",
+     "Gives a reason for each item"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI6-08-A",
+  "grade": 6,
+  "subject": "Science",
+  "chapter": "A Journey through States of Water",
+  "title": "From the pond to the rain",
+  "type": "Describe image or diagram",
+  "image": "Water cycle diagram showing evaporation, condensation and rain (NCERT Grade 6 Curiosity, A Journey through States of Water)",
+  "misconceptions": [
+   "Droplets leak through the glass",
+   "Clouds are smoke or steam from factories"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Name the three states of water and give one example of each.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Solid: ice",
+     "Liquid: water",
+     "Gas: water vapour"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Using the water cycle diagram, explain how water from a pond can fall as rain somewhere else.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Sun heats water; it evaporates into vapour",
+     "Vapour rises, cools and condenses into clouds",
+     "Winds move clouds; water falls as rain (precipitation)"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why do wet clothes dry faster on a sunny, windy day?",
+    "bloom": "Apply",
+    "time_sec": 60,
+    "key_points": [
+     "Heat speeds up evaporation",
+     "Wind carries away the moist air"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "Water droplets appear outside a glass of cold water. Where do they come from?",
+    "bloom": "Analyse",
+    "time_sec": 60,
+    "key_points": [
+     "Water vapour in the air touches the cold glass",
+     "It cools and condenses into droplets; the glass is not leaking"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI6-09-A",
+  "grade": 6,
+  "subject": "Science",
+  "chapter": "Methods of Separation in Everyday Life",
+  "title": "Clean water at a camp",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "Filtering makes water safe to drink",
+   "Dissolved substances can be filtered out"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Name four methods we use to separate substances at home or on farms.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Handpicking, sieving, winnowing, threshing, sedimentation, decantation, filtration, evaporation (any four)"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Explain how you would get salt back from a mixture of sand and salt.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Add water so salt dissolves",
+     "Filter out the sand",
+     "Evaporate the water to get the salt"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why does a tea strainer remove tea leaves but not sugar?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Tea leaves are solid pieces larger than the holes",
+     "Sugar is dissolved in the tea"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "On a school camp you only have muddy river water. How would you make it safer to drink, step by step?",
+    "bloom": "Create",
+    "time_sec": 90,
+    "key_points": [
+     "Let it settle (sedimentation), pour off (decantation)",
+     "Filter through cloth",
+     "Boil to kill germs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI8-03-A",
+  "grade": 8,
+  "subject": "Science",
+  "chapter": "Health: The Ultimate Treasure",
+  "title": "Dengue in our school",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "Dengue spreads by touching a sick person",
+   "Antibiotics cure all diseases"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is the difference between a communicable and a non-communicable disease? Give one example of each.",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Communicable: spreads from person to person or by carriers (cold, dengue, TB)",
+     "Non-communicable: does not spread (diabetes, heart disease)"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Explain how dengue spreads.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Spread by the bite of an infected Aedes mosquito",
+     "Mosquitoes breed in stagnant clean water (coolers, pots, tyres)"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "How does a vaccine protect us from a disease?",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Trains the body's immune system",
+     "Body makes antibodies, so it fights the real germ faster later"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "Many students in your school have dengue. Suggest three actions the school should take and explain each.",
+    "bloom": "Create",
+    "time_sec": 90,
+    "key_points": [
+     "Remove stagnant water",
+     "Use nets, repellents and full sleeves",
+     "Spread awareness; see a doctor early for fever"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI8-02-A",
+  "grade": 8,
+  "subject": "Science",
+  "chapter": "The Invisible Living World: Beyond Our Naked Eye",
+  "title": "Friends and foes we can't see",
+  "type": "Defend opinion",
+  "image": null,
+  "misconceptions": [
+   "All microbes cause disease",
+   "Viruses are bacteria"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What are microorganisms? Name three groups.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Living things too small to see without a microscope",
+     "Bacteria, fungi, protozoa, algae; viruses are also studied"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "How does milk turn into curd?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "A little curd adds bacteria (Lactobacillus)",
+     "They multiply and change milk into curd"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why does bread kept outside for a few days grow mould, but bread kept in a fridge lasts longer?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Mould is a fungus that grows in warmth and moisture",
+     "Cold slows the growth of microorganisms"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "Someone says, 'All microbes are harmful.' Do you agree? Give reasons from both sides.",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Harmful: cause diseases, spoil food",
+     "Useful: curd, bread, medicines like antibiotics, decomposing waste, fixing nitrogen"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI8-10-A",
+  "grade": 8,
+  "subject": "Science",
+  "chapter": "Light: Mirrors and Lenses",
+  "title": "Bending and bouncing light",
+  "type": "Describe image or diagram",
+  "image": "Ray diagram of parallel rays passing through a convex lens and meeting at the focus (NCERT Grade 8 Curiosity, Light: Mirrors and Lenses)",
+  "misconceptions": [
+   "A lens reflects light",
+   "Convex mirrors make things look bigger"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is the difference between a mirror and a lens?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "A mirror reflects light (bounces it back)",
+     "A lens refracts light (bends it as it passes through)"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Using the diagram, explain why a convex lens held in sunlight can burn a piece of paper.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "A convex lens bends parallel sunlight rays to meet at one point (the focus)",
+     "Light and heat are concentrated there"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why do vehicles use convex mirrors as side mirrors?",
+    "bloom": "Apply",
+    "time_sec": 60,
+    "key_points": [
+     "They show a wider area behind",
+     "Images are upright and smaller, so more traffic fits in view"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SCI8-06-A",
+  "grade": 8,
+  "subject": "Science",
+  "chapter": "Pressure, Winds, Storms and Cyclones",
+  "title": "When a cyclone is coming",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "Wind blows from low pressure to high pressure",
+   "Pressure depends only on force"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is pressure? How does it depend on area?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Force acting on a unit area",
+     "Same force on a smaller area gives more pressure"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Why do school bags have wide straps?",
+    "bloom": "Apply",
+    "time_sec": 60,
+    "key_points": [
+     "Wide straps spread the weight over a larger area",
+     "Less pressure on the shoulders"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Explain how a cyclone forms over the sea.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Warm sea heats moist air; it rises, creating low pressure",
+     "Surrounding air rushes in and starts spinning",
+     "Released heat keeps the cycle going and winds grow stronger"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "A cyclone warning is issued for your coastal town. What should your family do, and why?",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Follow official warnings; move to a shelter if told",
+     "Keep drinking water, food, torch and medicines ready",
+     "Stay indoors away from the sea; secure loose objects"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "MAT6-06-A",
+  "grade": 6,
+  "subject": "Maths",
+  "chapter": "Perimeter and Area",
+  "title": "Fencing the school garden",
+  "type": "Describe image or diagram",
+  "image": "Drawing of a rectangular school garden marked 8 m by 5 m",
+  "misconceptions": [
+   "Bigger perimeter always means bigger area",
+   "Area and perimeter use the same units"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is the difference between perimeter and area?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Perimeter: distance around the boundary (metres)",
+     "Area: space covered inside (square metres)"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "The school garden is a rectangle 8 m long and 5 m wide. Do you need its perimeter or its area to buy fencing? Find it and explain.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Fencing goes around, so perimeter",
+     "2 x (8 + 5) = 26 m"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Can two shapes have the same area but different perimeters? Give an example.",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Yes",
+     "Example: 4 m x 4 m (area 16, perimeter 16) and 8 m x 2 m (area 16, perimeter 20)"
+    ]
+   },
+   {
+    "order": 4,
+    "text": "A farmer has 20 m of fencing. Which rectangle should she make to enclose the most land? Explain your thinking.",
+    "bloom": "Evaluate",
+    "time_sec": 120,
+    "key_points": [
+     "Tries different lengths and widths that add up to 10",
+     "A 5 m x 5 m square gives the largest area, 25 square metres"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "MAT6-07-A",
+  "grade": 6,
+  "subject": "Maths",
+  "chapter": "Fractions",
+  "title": "Sharing rotis fairly",
+  "type": "Explain concept",
+  "image": null,
+  "misconceptions": [
+   "A bigger denominator means a bigger fraction",
+   "Parts don't need to be equal"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What does the fraction 3/4 mean? Explain using a roti.",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Roti cut into 4 equal parts",
+     "3 of those parts are taken"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Which is bigger, 2/3 or 3/5? How did you decide?",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Compare with a common denominator: 10/15 and 9/15",
+     "2/3 is bigger"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Ravi ate 1/2 of a pizza and Sita ate 1/3 of another pizza. Ravi says he ate more. When would he be wrong?",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Only true if both pizzas are the same size",
+     "If Sita's pizza is much bigger, 1/3 of it can be more"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "MAT6-10-A",
+  "grade": 6,
+  "subject": "Maths",
+  "chapter": "The Other Side of Zero",
+  "title": "Floors below the ground",
+  "type": "Explain concept",
+  "image": null,
+  "misconceptions": [
+   "-5 is bigger than -2",
+   "Zero is not a number"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What are negative numbers? Give two examples from real life.",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Numbers less than zero",
+     "Temperatures below zero, floors below ground level, money owed"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "A lift goes from floor -2 (basement) to floor 5. How many floors does it travel? Explain how you worked it out.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "From -2 to 0 is 2 floors, 0 to 5 is 5 floors",
+     "Total 7 floors"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why is -5 smaller than -2, even though 5 is bigger than 2?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "On a number line, -5 is further left of zero",
+     "Being 5 floors underground is lower than 2 floors underground"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "MAT7-P2-03-A",
+  "grade": 7,
+  "subject": "Maths",
+  "chapter": "Finding Common Ground",
+  "title": "Buses and ribbons",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "HCF and LCM can be used interchangeably",
+   "The LCM is always the product of the numbers"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is a common factor and what is a common multiple? Give an example of each.",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Common factor divides both numbers (3 for 12 and 18)",
+     "Common multiple is divisible by both (36 for 12 and 18)"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Two buses leave the stop together. One comes every 12 minutes, the other every 18 minutes. When will they next leave together? Explain.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Need the lowest common multiple",
+     "LCM of 12 and 18 is 36, so after 36 minutes"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "You have ribbons 24 cm and 36 cm long and want to cut both into equal pieces as long as possible. How long should each piece be? Why do you use HCF here and not LCM?",
+    "bloom": "Analyse",
+    "time_sec": 120,
+    "key_points": [
+     "HCF of 24 and 36 is 12, so 12 cm pieces",
+     "Pieces must divide both lengths, so a common factor; largest means highest"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "MAT8-P2-02-A",
+  "grade": 8,
+  "subject": "Maths",
+  "chapter": "The Baudhayana-Pythagoras Theorem",
+  "title": "The ladder and the wall",
+  "type": "Describe image or diagram",
+  "image": "Right-angled triangle with squares drawn on each side",
+  "misconceptions": [
+   "It works for every triangle",
+   "Add the sides, not their squares"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "State the Baudhayana-Pythagoras theorem in your own words, using the diagram.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "In a right-angled triangle, the square on the longest side (hypotenuse) equals the sum of the squares on the other two sides"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "A 5 m ladder leans against a wall. Its foot is 3 m from the wall. How high up the wall does it reach? Explain each step.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "5 x 5 = 3 x 3 + h x h, so h x h = 16",
+     "h = 4 m"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "A carpenter has only a measuring tape. How can she check that a corner of a table is a right angle?",
+    "bloom": "Create",
+    "time_sec": 90,
+    "key_points": [
+     "Mark 3 units along one side and 4 along the other",
+     "If the distance between the marks is 5, the corner is a right angle"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "MAT8-P1-07-A",
+  "grade": 8,
+  "subject": "Maths",
+  "chapter": "Proportional Reasoning-1",
+  "title": "The better deal",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "The bigger pack is always cheaper",
+   "Ratios can be compared by adding"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is a ratio? Give an example from cooking.",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "A comparison of two quantities by division",
+     "2 cups rice to 3 cups water is 2:3"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "A recipe for 4 people needs 2 cups of rice. How much is needed for 10 people? Explain.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Half a cup per person",
+     "10 people need 5 cups"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Pack A is 500 g for Rs 60. Pack B is 750 g for Rs 85. Which is the better deal and why?",
+    "bloom": "Evaluate",
+    "time_sec": 120,
+    "key_points": [
+     "Compare price per 100 g: A Rs 12, B about Rs 11.3",
+     "B is cheaper per gram; also consider whether you will use it all"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SST7-P1-03-A",
+  "grade": 7,
+  "subject": "Social Science",
+  "chapter": "Climates of India",
+  "title": "Why Kerala is wetter than Rajasthan",
+  "type": "Explain concept",
+  "image": null,
+  "misconceptions": [
+   "Weather and climate mean the same",
+   "Rain depends only on temperature"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is the difference between weather and climate?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "Weather: conditions on a day or a few days",
+     "Climate: average pattern over many years"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Why does Kerala get much more rain than western Rajasthan?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Monsoon winds from the sea reach Kerala first",
+     "Western Ghats force the moist air up so it rains",
+     "Rajasthan is far from the sea and the winds are dry by then"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "How should a house in a hot, dry place be different from a house in a very rainy place? Explain why.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Hot and dry: thick walls, small windows, courtyards, light colours",
+     "Rainy: sloping roofs, raised floors, good drainage"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SST7-P1-10-A",
+  "grade": 7,
+  "subject": "Social Science",
+  "chapter": "The Constitution of India: An Introduction",
+  "title": "A constitution for our class",
+  "type": "Defend opinion",
+  "image": null,
+  "misconceptions": [
+   "The Constitution is only for lawyers",
+   "Rights come without any duties"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is a constitution, and why does a country need one?",
+    "bloom": "Understand",
+    "time_sec": 60,
+    "key_points": [
+     "The basic set of rules for how a country is governed",
+     "Sets up the government, limits its power and protects people's rights"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "Name one Fundamental Right and explain why it matters to a student like you.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Example: Right to Education, Right to Equality, Freedom of Speech",
+     "Clear link to a student's life"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Should your class write its own 'constitution'? Suggest three rules and defend why each is fair.",
+    "bloom": "Evaluate",
+    "time_sec": 120,
+    "key_points": [
+     "Takes a clear position",
+     "Rules are fair to all and give reasons",
+     "Mentions how rules would be agreed or changed"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SST7-P1-11-A",
+  "grade": 7,
+  "subject": "Social Science",
+  "chapter": "From Barter to Money",
+  "title": "From barter to UPI",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "Money has value only because it is made of metal"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is barter? Give an example.",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Exchanging goods or services directly without money",
+     "Example: rice for cloth"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "What problems did people face with barter?",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Both people must want what the other has (double coincidence of wants)",
+     "Hard to divide goods or compare value; hard to store wealth"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "How has UPI changed buying at a local shop? Give one benefit and one risk.",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Benefit: quick, no need for change or cash",
+     "Risk: fraud, scams, network problems, overspending"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SST6-11-A",
+  "grade": 6,
+  "subject": "Social Science",
+  "chapter": "Grassroots Democracy - Part 2: Local Government in Rural Areas",
+  "title": "The broken handpump",
+  "type": "Analyse situation",
+  "image": null,
+  "misconceptions": [
+   "Only the central government solves local problems"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "What is a gram panchayat and who chooses its members?",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Local government for a village or group of villages",
+     "Members and the sarpanch are elected by adults in the gram sabha"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "The handpump in your village has been broken for a month. Who would you approach, and what steps would you take?",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Ward member or sarpanch; raise it at the gram sabha",
+     "Write a request; follow up"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Should students elect their class monitor instead of the teacher choosing? Defend your view.",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Clear position",
+     "Reasons such as fairness, accountability, or experience; considers the other side"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "SST6-01-A",
+  "grade": 6,
+  "subject": "Social Science",
+  "chapter": "Locating Places on the Earth",
+  "title": "Lines that help ships find their way",
+  "type": "Describe image or diagram",
+  "image": "Globe showing the equator, a few lines of latitude and longitude, and the prime meridian",
+  "misconceptions": [
+   "Latitudes and longitudes are real lines",
+   "Places near the poles are closer to the Sun"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Using the globe diagram, what are latitudes and longitudes?",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Imaginary lines on the globe",
+     "Latitudes run east-west (parallel to the equator); longitudes run north-south between the poles"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "How do latitude and longitude help a ship know exactly where it is?",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Where a latitude and a longitude cross is a unique point",
+     "Coordinates give the exact location"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Why is it hotter near the equator than near the poles?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Sun's rays fall more directly near the equator",
+     "At the poles the rays are slanted and spread over a larger area"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ENG6-02-A",
+  "grade": 6,
+  "subject": "English",
+  "chapter": "The Raven and the Fox",
+  "title": "The clever fox",
+  "type": "Retell story",
+  "image": null,
+  "misconceptions": [
+   "The lesson is about sharing"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Retell the story of the raven and the fox in your own words.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "Raven has food; fox wants it",
+     "Fox flatters the raven to sing",
+     "Raven opens its beak, drops the food, fox takes it"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "What trick did the fox use, and why did it work?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Flattery: praised the raven's voice",
+     "Raven was proud and wanted praise"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "What lesson does the story teach? Describe a time when someone praised you or someone else to get something.",
+    "bloom": "Apply",
+    "time_sec": 90,
+    "key_points": [
+     "Beware of flattery; think before acting on praise",
+     "Gives a real-life example"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ENG7-XX-A",
+  "grade": 7,
+  "subject": "English",
+  "chapter": "Three Days to See",
+  "title": "If you had three days",
+  "type": "Defend opinion",
+  "image": null,
+  "misconceptions": [
+   "The writer was born unable to see the world at all"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Who wrote 'Three Days to See', and what is the main idea?",
+    "bloom": "Remember",
+    "time_sec": 60,
+    "key_points": [
+     "Helen Keller, who could not see or hear",
+     "We should value our senses and not take sight for granted"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "What did the writer most want to see, and why?",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "People she loves, nature, the wonders of the world (as described in the text)",
+     "Reasons connected to her life"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "If you had only three days of sight, what would you choose to see and why?",
+    "bloom": "Create",
+    "time_sec": 120,
+    "key_points": [
+     "Clear choices with reasons",
+     "Connects to the writer's message"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ENG8-XX-A",
+  "grade": 8,
+  "subject": "English",
+  "chapter": "The Cherry Tree",
+  "title": "Growing with the cherry tree",
+  "type": "Retell story",
+  "image": null,
+  "misconceptions": [
+   "The tree grows quickly without care"
+  ],
+  "questions": [
+   {
+    "order": 1,
+    "text": "Retell the story of 'The Cherry Tree' in your own words.",
+    "bloom": "Understand",
+    "time_sec": 90,
+    "key_points": [
+     "A boy plants a cherry seed",
+     "The small tree faces dangers but survives",
+     "It grows and gives him joy and pride"
+    ]
+   },
+   {
+    "order": 2,
+    "text": "What does the story show about patience and care?",
+    "bloom": "Analyse",
+    "time_sec": 90,
+    "key_points": [
+     "Growth takes time",
+     "Care and protection help something survive hard times"
+    ]
+   },
+   {
+    "order": 3,
+    "text": "Should every student plant and care for a tree? Defend your opinion.",
+    "bloom": "Evaluate",
+    "time_sec": 90,
+    "key_points": [
+     "Clear position with reasons",
+     "Considers practical problems such as space and time"
+    ]
+   }
+  ]
+ }
+]
