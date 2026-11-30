@@ -25,7 +25,7 @@ export default function Profile() {
   }
   async function signOut() {
     await supabase().auth.signOut();
-    router.replace("/login");
+    router.replace("/login?as=teacher");
   }
 
   return (

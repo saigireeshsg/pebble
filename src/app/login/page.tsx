@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StudentLogin } from "@/components/StudentLogin";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
@@ -18,6 +18,7 @@ export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [who, setWho] = useState<"teacher" | "student">("teacher");
+  useEffect(() => { if (new URLSearchParams(location.search).get("as") === "student") setWho("student"); }, []);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");

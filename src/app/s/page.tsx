@@ -5,49 +5,39 @@ import clsx from "clsx";
 import { ChevronRight, LogOut } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { getStudent, setStudent, StudentSession } from "@/lib/student";
-import { StudentLogin } from "@/components/StudentLogin";
 import { Logo } from "@/components/Logo";
 import { Avatar } from "@/components/ui";
 import { Tag } from "@/components/Overview";
 import { TopicBadge } from "@/lib/icons";
 import { fmtDate } from "@/lib/constants";
 import { MyGoal } from "@/components/MyGoal";
-import { Coin } from "@/components/Coin";
+import { PracticeHub } from "@/components/PracticeHub";
 
 type Task = { assessment_id: string; code: string; title: string; subject: string; due_at: string | null; questions: number; state: string; released: boolean };
-type Chain = { id: string; title: string; subject: string; chapter_title: string };
 
 export default function StudentHome() {
   const [s, setS] = useState<StudentSession | null | undefined>(undefined);
   const [home, setHome] = useState<{ student: { name: string; class_label: string }; tasks: Task[] } | null>(null);
-  const [chains, setChains] = useState<Chain[]>([]);
-  const [earned, setEarned] = useState<{ total: number; by: Record<string, number> }>({ total: 0, by: {} });
   const [tab, setTab] = useState<"assigned" | "practice">("assigned");
   const [all, setAll] = useState(false);
+  useEffect(() => { if (new URLSearchParams(location.search).get("tab") === "practice") setTab("practice"); }, []);
   const load = useCallback(async () => {
     const cur = getStudent(); setS(cur); if (!cur) return;
     const sb = supabase();
     const { data, error } = await sb.rpc("student_home", { p_token: cur.token });
     if (error) { setStudent(null); setS(null); return; }
     setHome(data);
-    const grade = parseInt(data.student.class_label, 10);
-    const { data: c } = await sb.from("viva_bank_chains").select("id, title, subject, chapter_title").eq("grade", grade).order("subject");
-    setChains((c as Chain[]) || []);
-    const { data: pr } = await sb.rpc("student_progress", { p_token: cur.token });
-    const by: Record<string, number> = {};
-    for (const x of (pr?.practice || []) as { chain: string | null; coins: number }[]) if (x.chain) by[x.chain] = (by[x.chain] || 0) + (x.coins || 0);
-    setEarned({ total: Number(pr?.coins || 0), by });
   }, []);
   useEffect(() => { load(); }, [load]);
 
   if (s === undefined) return null;
-  if (!s) return <div className="min-h-screen px-5 py-6"><div className="mb-8 flex justify-center"><Logo small /></div><StudentLogin onDone={load} /></div>;
+  if (!s) { if (typeof window !== "undefined") location.replace("/login?as=student"); return null; }
   const open = (t: Task) => t.state === "not_started" || t.state === "in_progress";
   // due work first, then the newest results
   const tasks = [...(home?.tasks || [])].reverse().sort((a, b) => Number(open(b)) - Number(open(a)));
   return (
     <div className="mx-auto min-h-screen max-w-md px-5 py-6">
-      <div className="flex items-center justify-between"><Logo small /><button onClick={() => { setStudent(null); setS(null); setHome(null); }} className="flex items-center gap-1 text-sm font-bold text-mute"><LogOut className="h-4 w-4" /> Switch</button></div>
+      <div className="flex items-center justify-between"><Logo small /><button onClick={() => { setStudent(null); location.replace("/login?as=student"); }} className="flex items-center gap-1 text-sm font-bold text-mute"><LogOut className="h-4 w-4" /> Switch</button></div>
       <div className="mt-5 flex items-center gap-3"><Avatar name={s.name} size={52} /><div><p className="text-xl font-extrabold">Hi {s.name.split(" ")[0]}</p><p className="text-sm font-bold text-mute">Class {home?.student.class_label}</p></div></div>
       {/* the one thing to do now */}
       {tasks.filter(open).slice(0, 1).map((t) => (
@@ -76,13 +66,7 @@ export default function StudentHome() {
           return href ? <Link key={t.assessment_id} href={href}>{body}</Link> : <div key={t.assessment_id}>{body}</div>;
         }))}
         {tab === "assigned" && !all && tasks.length > 4 && <button onClick={() => setAll(true)} className="h-11 w-full rounded-[12px] border border-line bg-white text-sm font-bold text-brand-600">Show all {tasks.length} tests</button>}
-        {tab === "practice" && <div className="flex items-center justify-between rounded-[14px] bg-[#fff4cc] px-4 py-3" data-testid="coin-total"><span className="text-sm font-bold text-[#8a5a00]">My coins · earn up to 10 per answer</span><span className="flex items-center gap-1.5 text-xl font-extrabold text-[#8a5a00]"><Coin size={22} /> {earned.total}</span></div>}
-        {tab === "practice" && (chains.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">No practice sets yet.</p> : chains.map((c) => (
-          <Link key={c.id} href={`/s/practice/${c.id}`} className="flex items-center gap-3 rounded-[14px] border border-line bg-white p-3.5">
-            <TopicBadge title={c.chapter_title} subject={c.subject} size={42} />
-            <div className="min-w-0 flex-1"><p className="truncate font-bold">{c.title}</p><p className="truncate text-xs font-bold text-mute">{c.subject} · {c.chapter_title}</p></div>
-            {earned.by[c.id] != null ? <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#fff4cc] px-2 py-0.5 text-xs font-extrabold text-[#8a5a00]">+{earned.by[c.id]} <Coin size={14} /></span> : <ChevronRight className="h-5 w-5 text-mute" />}
-          </Link>)))}
+        {tab === "practice" && home && <PracticeHub token={s.token} grade={parseInt(home.student.class_label, 10)} />}
       </div>
     </div>
   );
