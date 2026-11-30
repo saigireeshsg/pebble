@@ -1,7 +1,6 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_KEY!;
+import { SUPABASE_URL as URL, SUPABASE_KEY as KEY } from "./config";
 
 export function anonClient(): SupabaseClient {
   return createClient(URL, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -25,7 +24,7 @@ export async function teacherFromRequest(req: Request) {
   return { id: data.user.id, client, token };
 }
 
-export const SECRET = () => process.env.PROCESSING_SECRET!;
+export const SECRET = () => process.env.PROCESSING_SECRET || "";
 
 export function json(data: unknown, status = 200) {
   return Response.json(data, { status });

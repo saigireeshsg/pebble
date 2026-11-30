@@ -1,0 +1,10 @@
+services:
+  pebble:
+    build: .
+    ports:
+      - "3000:3000"
+    # Optional. Without a .env file the app still starts and shows its main screens.
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

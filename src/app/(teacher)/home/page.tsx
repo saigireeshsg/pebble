@@ -105,13 +105,14 @@ export default function Home() {
 
       {/* 3. chapters: tap opens a sheet */}
       <section>
-        <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-mute">Chapters</h2>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2 className="text-sm font-extrabold uppercase tracking-wide text-mute">Chapter health</h2>
+          <div className="flex gap-2.5 text-[11px] font-bold text-mute">{[["Working", C.green], ["Shaky", "#f2a33a"], ["Not working", C.red], ["Not checked", "#c9ccd6"]].map(([l, c]) => <span key={l} className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm" style={{ background: c }} />{l}</span>)}</div></div>
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
           {chapters.map((c) => (
-            <button key={c.id} onClick={() => setSheet(c)} className="min-w-0 rounded-[12px] border border-line bg-white p-2 text-left active:scale-[.97]" title={c.title}>
-              <div className="flex items-center justify-between"><span className="text-xs font-extrabold text-mute">Ch {c.number}</span><span className="h-2.5 w-2.5 rounded-full" style={{ background: col(c.health) }} /></div>
-              <p className="mt-1 text-lg font-extrabold" style={{ color: c.health == null ? "#a0a3ad" : col(c.health) }}>{c.health ?? "–"}</p>
-              <p className="truncate text-[11px] text-mute">{c.title}</p>
+            <button key={c.id} onClick={() => setSheet(c)} className="min-w-0 rounded-[12px] p-2 text-left text-white active:scale-[.97]" style={{ background: col(c.health) }} title={c.title}>
+              <span className="text-xs font-extrabold opacity-90">Ch {c.number}</span>
+              <p className="text-xl font-extrabold leading-tight">{c.health ?? "–"}</p>
+              <p className="truncate text-[11px] font-semibold opacity-90">{c.title}</p>
             </button>
           ))}
         </div>

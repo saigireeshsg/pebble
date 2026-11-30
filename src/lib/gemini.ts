@@ -7,6 +7,7 @@ let cachedKey: { value: string | null; at: number } | null = null;
 /** API key: GEMINI_API_KEY env var, else the "gemini_api_key" secret in Supabase Vault (cached 5 min). */
 async function apiKey(): Promise<string> {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
+  if (!SECRET()) throw new Error("AI key not set. Add GEMINI_API_KEY (or PROCESSING_SECRET) to .env, see .env.example.");
   if (!cachedKey || Date.now() - cachedKey.at > 300000) {
     const { data } = await anonClient().rpc("server_gemini_key", { p_secret: SECRET() });
     cachedKey = { value: (data as string | null) || null, at: Date.now() };
