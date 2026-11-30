@@ -12,6 +12,7 @@ import { Tag } from "@/components/Overview";
 import { TopicBadge } from "@/lib/icons";
 import { fmtDate } from "@/lib/constants";
 import { MyGoal } from "@/components/MyGoal";
+import { Coin } from "@/components/Coin";
 
 type Task = { assessment_id: string; code: string; title: string; subject: string; due_at: string | null; questions: number; state: string; released: boolean };
 type Chain = { id: string; title: string; subject: string; chapter_title: string };
@@ -20,6 +21,7 @@ export default function StudentHome() {
   const [s, setS] = useState<StudentSession | null | undefined>(undefined);
   const [home, setHome] = useState<{ student: { name: string; class_label: string }; tasks: Task[] } | null>(null);
   const [chains, setChains] = useState<Chain[]>([]);
+  const [earned, setEarned] = useState<{ total: number; by: Record<string, number> }>({ total: 0, by: {} });
   const [tab, setTab] = useState<"assigned" | "practice">("assigned");
   const load = useCallback(async () => {
     const cur = getStudent(); setS(cur); if (!cur) return;
@@ -30,6 +32,10 @@ export default function StudentHome() {
     const grade = parseInt(data.student.class_label, 10);
     const { data: c } = await sb.from("viva_bank_chains").select("id, title, subject, chapter_title").eq("grade", grade).order("subject");
     setChains((c as Chain[]) || []);
+    const { data: pr } = await sb.rpc("student_progress", { p_token: cur.token });
+    const by: Record<string, number> = {};
+    for (const x of (pr?.practice || []) as { chain: string | null; coins: number }[]) if (x.chain) by[x.chain] = (by[x.chain] || 0) + (x.coins || 0);
+    setEarned({ total: Number(pr?.coins || 0), by });
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -68,11 +74,12 @@ export default function StudentHome() {
             </div>);
           return href ? <Link key={t.assessment_id} href={href}>{body}</Link> : <div key={t.assessment_id}>{body}</div>;
         }))}
+        {tab === "practice" && <div className="flex items-center justify-between rounded-[14px] bg-[#fff4cc] px-4 py-3" data-testid="coin-total"><span className="text-sm font-bold text-[#8a5a00]">My coins · earn up to 10 per answer</span><span className="flex items-center gap-1.5 text-xl font-extrabold text-[#8a5a00]"><Coin size={22} /> {earned.total}</span></div>}
         {tab === "practice" && (chains.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">No practice sets yet.</p> : chains.map((c) => (
           <Link key={c.id} href={`/s/practice/${c.id}`} className="flex items-center gap-3 rounded-[14px] border border-line bg-white p-3.5">
             <TopicBadge title={c.chapter_title} subject={c.subject} size={42} />
             <div className="min-w-0 flex-1"><p className="truncate font-bold">{c.title}</p><p className="truncate text-xs font-bold text-mute">{c.subject} · {c.chapter_title}</p></div>
-            <ChevronRight className="h-5 w-5 text-mute" />
+            {earned.by[c.id] != null ? <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#fff4cc] px-2 py-0.5 text-xs font-extrabold text-[#8a5a00]">+{earned.by[c.id]} <Coin size={14} /></span> : <ChevronRight className="h-5 w-5 text-mute" />}
           </Link>)))}
       </div>
     </div>

@@ -7,6 +7,7 @@ import { Mic, Square, RotateCcw, Send, Volume2, Loader2, CheckCircle2, Clock, Mi
 import { supabase } from "@/lib/supabase";
 import { getStudent, setStudent } from "@/lib/student";
 import { useRecorder, Waveform } from "@/components/useRecorder";
+import { useLiveDictation } from "@/components/useLiveDictation";
 import { Button } from "@/components/ui";
 
 type Intro = { ok: boolean; assessment_id: string; title: string; subject: string; topic: string; state: string; questions: number; total_seconds: number; due_at: string | null; done_count: number; error?: string };
@@ -34,6 +35,11 @@ export default function Viva() {
   const beeped = useRef(false);
   const token = useRef<string>("");
   const rec = useRecorder({ limitSec: q?.time_limit_sec || 90 });
+  const [heard, setHeard] = useState("");
+  const addHeard = useCallback((t: string) => setHeard((h) => (h ? h + " " : "") + t), []);
+  const dict = useLiveDictation(addHeard);
+  const dictStop = dict.stop;
+  useEffect(() => { if (rec.state !== "recording") dictStop(); }, [rec.state, dictStop]);
   const mic = useRecorder({ limitSec: 5 });
 
   const loadNext = useCallback(async (aid: string) => {
@@ -101,7 +107,9 @@ export default function Viva() {
     setQuiet(false); setErr(null);
     setPhase("record");
     setTakes((t) => t + 1);
+    setHeard("");
     await rec.start();
+    if (dict.supported) dict.start(); // words appear as the student speaks; the recording is still what gets scored
   }
 
   async function submit(blob: Blob | null, auto = false) {
@@ -215,6 +223,12 @@ export default function Viva() {
                   <Button size="lg" className="mt-5 w-full" onClick={startRecording}><Mic className="h-5 w-5" /> I&apos;m ready, start recording</Button>
                 </>
               )}
+              {(phase === "record" || phase === "review") && (heard || dict.live || phase === "record") && (
+                <p className="mb-3 w-full rounded-2xl bg-white px-4 py-3 text-[16px] leading-relaxed" data-testid="live-words">
+                  {heard}{dict.live && <span className="text-ink/40"> {dict.live}</span>}
+                  {!heard && !dict.live && <span className="text-ink/40">{dict.supported ? "Your words will appear here as you speak…" : "Recording…"}</span>}
+                </p>
+              )}
               {phase === "record" && (
                 <>
                   <div className="w-full rounded-3xl bg-white px-4 py-3"><Waveform wave={rec.wave} /></div>
@@ -223,7 +237,7 @@ export default function Viva() {
                   </p>
                   {q.time_limit_sec - rec.elapsed <= 10 && <p className="font-extrabold text-rose-500">10 seconds left</p>}
                   {quiet && <p className="mt-1 rounded-full bg-amber-100 px-4 py-1 text-sm font-extrabold text-amber-800">I can&apos;t hear you yet. Start speaking when ready.</p>}
-                  <button onClick={() => rec.stop()} aria-label="Stop recording" className="pulse-ring mt-5 grid h-24 w-24 place-items-center rounded-full bg-rose-500 text-white shadow-[0_6px_0_0_#be123c]"><Square className="h-10 w-10" fill="currentColor" /></button>
+                  <button onClick={() => { rec.stop(); dict.stop(); }} aria-label="Stop recording" className="pulse-ring mt-5 grid h-24 w-24 place-items-center rounded-full bg-rose-500 text-white shadow-[0_6px_0_0_#be123c]"><Square className="h-10 w-10" fill="currentColor" /></button>
                   <p className="mt-2 text-sm font-extrabold text-ink/50">Tap to stop</p>
                   {rec.error && <MicHelp />}
                 </>
