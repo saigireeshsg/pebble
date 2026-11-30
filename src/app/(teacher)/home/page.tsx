@@ -7,7 +7,7 @@ import { Megaphone, Plus } from "lucide-react";
 import { useTeacher } from "@/components/TeacherContext";
 import { listPairs, latestPair } from "@/lib/pairs";
 import { loadSection, SectionData } from "@/lib/section";
-import { createCheck, ChapterHealth } from "@/lib/health";
+import type { ChapterHealth } from "@/lib/health";
 import { HealthRing } from "@/components/HealthRing";
 import { GoalCard } from "@/components/GoalCard";
 import { Button, Empty } from "@/components/ui";
@@ -41,11 +41,8 @@ export default function Home() {
   const live = d.vivas.filter((v) => !v.closed);
   const recent = d.vivas.filter((v) => v.closed).slice(0, 3);
   const nudge = live.find((v) => v.submitted.length < v.roster.length);
-  async function testChapter(c: ChapterHealth) {
-    setBusy(true);
-    const lag = c.concepts.filter((k) => k.health == null || k.health < 0.6).slice(0, 4).map((k) => k.name);
-    try { router.push(`/assessments/${await createCheck({ classId: d!.cls.id, grade: d!.cls.grade, subject: d!.subject, chapterId: c.id, chapterTitle: c.title, title: c.title, topic: lag.join(", "), prompt: "" })}/quick`); } catch { setBusy(false); }
-  }
+  function testChapter(c: ChapterHealth) { setBusy(true); router.push(`/assessments/new?chapter=${c.id}`); }
+
 
   return (
     <div className="space-y-5">

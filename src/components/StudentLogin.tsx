@@ -18,7 +18,7 @@ export function StudentLogin({ code, onDone }: { code?: string; onDone: () => vo
   const [consent, setConsent] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const digits = phone.replace(/\D/g, "");
+  const digits = phone.replace(/\D/g, "").slice(-10); // accepts +91, 0 prefix, spaces, dashes
 
   async function findProfiles() {
     setErr(null); setBusy(true);
@@ -65,7 +65,7 @@ export function StudentLogin({ code, onDone }: { code?: string; onDone: () => vo
           <p className="mt-1 text-center font-semibold text-ink/50">The number your teacher has for your family.</p>
           <div className="mt-6 flex items-center gap-2 rounded-2xl border-2 border-brand-200 bg-white px-4 focus-within:border-brand-500">
             <span className="font-extrabold text-ink/40">+91</span>
-            <input autoFocus inputMode="numeric" value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^\d ]/g, "").slice(0, 11))} placeholder="98765 43210" aria-label="Parent's mobile number"
+            <input autoFocus inputMode="numeric" value={phone} onChange={(e) => setPhone(e.target.value.replace(/[^\d +-]/g, "").slice(0, 16))} type="tel" autoComplete="tel" placeholder="98765 43210" aria-label="Parent's mobile number"
               className="h-16 min-w-0 flex-1 bg-transparent text-2xl font-black tracking-wider outline-none placeholder:text-ink/20" />
           </div>
           {err && <p role="alert" className="mt-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-600">{err}</p>}

@@ -17,7 +17,7 @@ type Row = {
   assessment_students: { student_id: string }[];
   attempts: { student_id: string; status: string; reviewed_at: string | null }[];
 };
-const FILTERS = [["all", "All"], ["live", "Live"], ["closed", "Closed"], ["draft", "Drafts"]] as const;
+const FILTERS = [["all", "All"], ["live", "Live"], ["closed", "Closed"]] as const;
 
 export default function Assessments() {
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -53,7 +53,7 @@ export default function Assessments() {
     <div>
       <PageHeader title="Assessments" subtitle="By section. Open one to see every question and how each student answered." action={<Link href="/assessments/new"><Button><Plus className="h-5 w-5" /> New assessment</Button></Link>} />
       <div className="mb-5 flex w-fit gap-1 rounded-[12px] border border-line bg-white p-1">
-        {FILTERS.map(([k, l]) => <button key={k} onClick={() => setF(k)} className={clsx("h-9 rounded-[9px] px-4 text-sm font-bold", f === k ? "bg-ink text-white" : "text-mute")}>{l}{k === "draft" && drafts.length ? ` ${drafts.length}` : ""}</button>)}
+        {FILTERS.map(([k, l]) => <button key={k} onClick={() => setF(k)} className={clsx("h-9 rounded-[9px] px-4 text-sm font-bold", f === k ? "bg-ink text-white" : "text-mute")}>{l}</button>)}
       </div>
 
       {f !== "draft" && (groups.length === 0 ? <Empty emoji="📝" title="Nothing here" text="Create an assessment from a section. It takes about 5 minutes." /> : (
@@ -69,20 +69,6 @@ export default function Assessments() {
         </div>
       ))}
 
-      {(f === "draft" || f === "all") && drafts.length > 0 && (
-        <section className="mt-8">
-          <h2 className="mb-2 text-lg font-extrabold">Drafts</h2>
-          <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-            {drafts.map((r) => (
-              <Link key={r.id} href={`/assessments/${r.id}/quick`} className="flex items-center gap-3 rounded-[14px] border border-dashed border-line bg-white p-3 hover:border-brand-300">
-                <TopicBadge title={r.ncert_chapters?.title || r.title} size={34} />
-                <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{r.title}</p><p className="text-xs text-mute">{r.assessment_classes.map((c) => c.classes ? `${c.classes.grade}${c.classes.section}` : "").join(", ") || "No section"} · {fmtDate(r.created_at)}</p></div>
-                <PenLine className="h-4 w-4 text-mute" />
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

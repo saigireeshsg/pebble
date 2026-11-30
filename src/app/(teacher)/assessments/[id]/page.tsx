@@ -18,7 +18,7 @@ type Stu = { id: string; name: string };
 type AI = { misconceptions_found?: string[]; key_points_missed?: string[]; key_points_covered?: string[]; bloom_reached?: string; scores?: { dimension: string; score: number }[] };
 type Ans = { id: string; status: string; flags: string[]; duration_sec: number | null; audio_path: string | null; transcript: string | null; ai: AI | null; question_id: string };
 type Att = { id: string; student_id: string; status: string; reviewed_at: string | null; answers: Ans[]; attempt_summaries: { overall_score: number | null; dimension_avgs: Record<string, number> | null } | null };
-type Q = { id: string; ord: number; text: string; bloom_level: string | null; skill: string | null; time_limit_sec: number; teacher_audio_url: string | null; image_url: string | null; key_points: string[] | null; misconceptions: string[] | null; scoring_guide: string | null };
+type Q = { id: string; ord: number; text: string; bloom_level: string | null; skill: string | null; time_limit_sec: number; teacher_audio_url: string | null; image_url: string | null; key_points: string[] | null; misconceptions: string[] | null; scoring_guide: string | null; marks: number | null; model_answer: string | null };
 
 const ASPECT: Record<string, string> = { knowledge: "Accuracy", reasoning: "Reasoning", comprehension: "On the question", clarity: "Structure", communication: "Clear, not vague", fluency: "Flow", confidence: "Confidence" };
 const PURPOSE: Record<string, string> = { Remember: "Recall the facts", Understand: "Explain in own words", Apply: "Use it in a new situation", Analyse: "Break down and compare", Analyze: "Break down and compare", Evaluate: "Judge and justify", Create: "Design something new" };
@@ -42,7 +42,7 @@ export default function Results() {
     await sb.rpc("teacher_refresh_assessment", { p_assessment: id });
     const [{ data: as }, { data: qq }, { data: ac }, { data: at }] = await Promise.all([
       sb.from("assessments").select("*, ncert_chapters(title)").eq("id", id).maybeSingle(),
-      sb.from("questions").select("id, ord, text, bloom_level, skill, time_limit_sec, teacher_audio_url, image_url, key_points, misconceptions, scoring_guide").eq("assessment_id", id).order("ord"),
+      sb.from("questions").select("id, ord, text, bloom_level, skill, time_limit_sec, teacher_audio_url, image_url, key_points, misconceptions, scoring_guide, marks, model_answer").eq("assessment_id", id).order("ord"),
       sb.from("assessment_classes").select("classes(grade, section, students(id, name, active))").eq("assessment_id", id),
       sb.from("attempts").select("id, student_id, status, reviewed_at, answers(id, status, flags, duration_sec, audio_path, transcript, ai, question_id), attempt_summaries(overall_score, dimension_avgs)").eq("assessment_id", id),
     ]);
@@ -60,6 +60,7 @@ export default function Results() {
   if (!a) return <Spinner />;
 
   const nameOf = (sid: string) => students.find((s) => s.id === sid)?.name || "Student";
+  const totalMarks = qs.reduce((n, q) => n + (q.marks || 0), 0);
   const done = students.filter((s) => byStudent[s.id]?.status === "submitted");
   const scored = done.filter((s) => byStudent[s.id].attempt_summaries?.overall_score != null);
   const avg = scored.length ? Math.round(scored.reduce((n, s) => n + byStudent[s.id].attempt_summaries!.overall_score!, 0) / scored.length) : null;
@@ -147,7 +148,7 @@ export default function Results() {
               <tr key={s.id} onClick={() => sub && setOpen(s.id)} className={clsx("border-t border-line", sub ? "cursor-pointer hover:bg-canvas/60" : "opacity-50", hit && !hit.has(s.id) && "opacity-30")}>
                 <td className="px-4 py-2"><span className="flex items-center gap-2 font-bold"><Avatar name={s.name} size={28} />{s.name}{!sub && <span className="text-xs font-semibold text-mute">{t ? "in progress" : "not started"}</span>}</span></td>
                 {qs.map((q) => { const sc = sub ? ansScore(t.answers.find((x) => x.question_id === q.id)) : null; const tn = tone(sc); return <td key={q.id} className="py-1.5 text-center"><span className="inline-grid h-7 w-10 place-items-center rounded-[7px] text-xs font-extrabold" style={{ color: tn.c, background: sc == null ? "transparent" : tn.bg }}>{sc ?? "–"}</span></td>; })}
-                <td className="pr-4 text-right text-base font-extrabold" style={{ color: tone(v).c }}>{v ?? "–"}</td>
+                <td className="pr-4 text-right text-base font-extrabold" style={{ color: tone(v).c }}>{v ?? "–"}{v != null && totalMarks > 0 && <span className="block text-[11px] font-bold text-mute">{Math.round((v / 100) * totalMarks)}/{totalMarks} marks</span>}</td>
               </tr>); })}</tbody>
           </table>
         </div>
@@ -179,6 +180,8 @@ function TestPanel({ a, qs, side, setSide }: { a: Assessment & { ncert_chapters:
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {q.image_url && <img src={q.image_url} alt="" className="w-full rounded-[10px] border border-line" />}
             <div className="flex flex-wrap gap-1.5"><Tag tone="brand">🎯 {q.skill || PURPOSE[q.bloom_level || ""] || "Check understanding"}</Tag>{q.bloom_level && <Tag>Bloom · {q.bloom_level}</Tag>}<Tag>⏱ {q.time_limit_sec}s</Tag></div>
+            {q.model_answer && <div><p className="mb-1.5 text-xs font-extrabold uppercase text-mute">Model answer · {q.marks} marks</p><p className="text-sm">{q.model_answer}</p></div>}
+            {q.scoring_guide && <div><p className="mb-1.5 text-xs font-extrabold uppercase text-mute">Rubric</p><ul className="space-y-1 text-sm">{q.scoring_guide.split("; ").map((r) => <li key={r}>{r}</li>)}</ul></div>}
             {!!q.key_points?.length && <div><p className="mb-1.5 text-xs font-extrabold uppercase text-mute">A strong answer covers</p><div className="flex flex-wrap gap-1.5">{q.key_points.map((k) => <Tag key={k} tone="green">✓ {k}</Tag>)}</div></div>}
             {!!q.misconceptions?.length && <div><p className="mb-1.5 text-xs font-extrabold uppercase text-mute">Listen for</p><div className="flex flex-wrap gap-1.5">{q.misconceptions.map((k) => <Tag key={k} tone="red">✗ {k}</Tag>)}</div></div>}
             <div><p className="mb-1.5 text-xs font-extrabold uppercase text-mute">Scored on, 1–4 each</p><div className="flex flex-wrap gap-1.5">{DIMENSIONS.map((d) => <Tag key={d.id}>{ASPECT[d.id]}</Tag>)}</div></div>
