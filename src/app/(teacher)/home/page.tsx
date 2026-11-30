@@ -28,7 +28,7 @@ export default function Home() {
     listPairs().then(async (all) => {
       const p = latestPair(all); if (!p) { setD(null); return; }
       const x = await loadSection(p.classId, p.subject || null); setD(x);
-      if (x) setBriefs(await loadTestBriefs(x.vivas.slice(0, 6).map((v) => v.id)));
+      if (x) setBriefs(await loadTestBriefs(x.vivas.slice(0, 12).map((v) => v.id)));
     });
   }, []);
 
