@@ -35,7 +35,9 @@ export default function StudentHome() {
 
   if (s === undefined) return null;
   if (!s) return <div className="min-h-screen px-5 py-6"><div className="mb-8 flex justify-center"><Logo small /></div><StudentLogin onDone={load} /></div>;
-  const tasks = home?.tasks || [];
+  const open = (t: Task) => t.state === "not_started" || t.state === "in_progress";
+  // due work first, then the newest results
+  const tasks = [...(home?.tasks || [])].reverse().sort((a, b) => Number(open(b)) - Number(open(a)));
   return (
     <div className="mx-auto min-h-screen max-w-md px-5 py-6">
       <div className="flex items-center justify-between"><Logo small /><button onClick={() => { setStudent(null); setS(null); setHome(null); }} className="flex items-center gap-1 text-sm font-bold text-mute"><LogOut className="h-4 w-4" /> Switch</button></div>
