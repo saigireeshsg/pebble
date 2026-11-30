@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { listPairs, latestPair } from "@/lib/pairs";
+import { SectionSwitch } from "@/components/SectionSwitch";
 import { loadSection, SectionData } from "@/lib/section";
 import { EffortRing } from "@/lib/growth";
 import { Avatar, Button, Spinner } from "@/components/ui";
@@ -14,7 +15,8 @@ export default function Students() {
   const [d, setD] = useState<SectionData | null | undefined>(undefined);
   const [goal, setGoal] = useState<Goal | null>(null);
   const [prac, setPrac] = useState<Record<string, number>>({});
-  useEffect(() => { listPairs().then(async (all) => { const p = latestPair(all); const x = p ? await loadSection(p.classId, p.subject || null) : null; setD(x);
+  const [pairs, setPairs] = useState<{ classId: string; grade: number; section: string }[]>([]);
+  useEffect(() => { listPairs().then(async (all) => { setPairs(all); const p = latestPair(all); const x = p ? await loadSection(p.classId, p.subject || null) : null; setD(x);
     if (x) { setGoal(await loadGoal(x.cls.id, x.subject)); setPrac(await weeklyPractice(x.health.students.map((s) => s.id))); } }); }, []);
   if (d === undefined) return <Spinner />;
   if (!d) return <Link href="/classes"><Button>Add section</Button></Link>;
@@ -26,7 +28,7 @@ export default function Students() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="flex-1 text-2xl font-extrabold">Students · {d.cls.grade}{d.cls.section}</h1>
+        <div className="min-w-0 flex-1"><h1 className="text-2xl font-extrabold">Students · {d.cls.grade}{d.cls.section}</h1><div className="mt-2"><SectionSwitch pairs={pairs} current={d.cls.id} /></div></div>
         <Link href={`/classes/${d.cls.id}`}><Button variant="secondary">Manage roster</Button></Link>
       </div>
       <MoversBoard students={students} growth={d.growth} onStudent={open} />

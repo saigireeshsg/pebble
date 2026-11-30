@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { BarChart3, BookOpen, Megaphone, Plus, Target, TrendingDown, Pencil } from "lucide-react";
 import { useTeacher } from "@/components/TeacherContext";
 import { listPairs, latestPair } from "@/lib/pairs";
+import { SectionSwitch } from "@/components/SectionSwitch";
 import { loadSection, SectionData } from "@/lib/section";
 import type { ChapterHealth } from "@/lib/health";
 import { Sparkline } from "@/lib/growth";
@@ -24,9 +25,10 @@ export default function Home() {
   const [goal, setGoal] = useState<Goal | null>(null);
   const [sheet, setSheet] = useState<ChapterHealth | null>(null);
   const [goalOpen, setGoalOpen] = useState(false);
+  const [pairs, setPairs] = useState<{ classId: string; grade: number; section: string }[]>([]);
   useEffect(() => {
     listPairs().then(async (all) => {
-      const p = latestPair(all); if (!p) { setD(null); return; }
+      setPairs(all); const p = latestPair(all); if (!p) { setD(null); return; }
       const x = await loadSection(p.classId, p.subject || null); setD(x);
       if (x) { const [b, g] = await Promise.all([loadTestBriefs(x.vivas.slice(0, 4).map((v) => v.id)), loadGoal(x.cls.id, x.subject)]); setBriefs(b); setGoal(g); }
     });
@@ -73,6 +75,7 @@ export default function Home() {
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-mute">{h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, {(teacher.name || "").split(" ")[0] || "teacher"}</p>
           <h1 className="text-2xl font-extrabold">{d.cls.grade}{d.cls.section} · {d.subject}</h1>
+          <div className="mt-2"><SectionSwitch pairs={pairs} current={d.cls.id} /></div>
         </div>
         <Link href="/assessments/new" className="hidden md:block"><Button><Plus className="h-4 w-4" /> New assessment</Button></Link>
       </div>

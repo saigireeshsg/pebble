@@ -11,6 +11,7 @@ import { useLiveDictation } from "@/components/useLiveDictation";
 import { StudentPreview } from "@/components/wizard/StudentPreview";
 import { Button, Modal } from "@/components/ui";
 import { TopicBadge } from "@/lib/icons";
+import { listPairs, latestPair, pickSection } from "@/lib/pairs";
 import { SUBJECTS, waShareLink, fmtDate } from "@/lib/constants";
 import type { GenQ } from "@/app/api/generate/route";
 
@@ -63,7 +64,8 @@ export default function CreateAssessment() {
     supabase().from("classes").select("id, grade, section, subject").order("grade").then(({ data }) => {
       const c = (data as Cls[]) || []; setClasses(c);
       const pre = Number(new URLSearchParams(location.search).get("chapter")) || null;
-      if (c[0]) { setClassId(c[0].id); setGrade(c[0].grade); if (c[0].subject) setSubject(c[0].subject); }
+      listPairs().then((all) => { const p = latestPair(all); const d = c.find((x) => x.id === p?.classId) || c[0];
+        if (d) { setClassId(d.id); setGrade(d.grade); if (d.subject) setSubject(d.subject); } });
       if (pre) setChapterId(pre);
     });
   }, []);
@@ -161,7 +163,7 @@ export default function CreateAssessment() {
           <Label>Board</Label>
           <div className="flex gap-2"><Chip on onClick={() => {}}>CBSE</Chip><Chip on onClick={() => {}}>NCERT</Chip></div>
           <Label>Section</Label>
-          <div className="flex flex-wrap gap-2">{classes.map((c) => <Chip key={c.id} on={classId === c.id} onClick={() => { setClassId(c.id); if (c.grade !== grade || (c.subject && c.subject !== subject)) setChapterId(null); setGrade(c.grade); if (c.subject) setSubject(c.subject); }}>{c.grade}{c.section}</Chip>)}
+          <div className="flex flex-wrap gap-2">{classes.map((c) => <Chip key={c.id} on={classId === c.id} onClick={() => { setClassId(c.id); pickSection(c.id); if (c.grade !== grade || (c.subject && c.subject !== subject)) setChapterId(null); setGrade(c.grade); if (c.subject) setSubject(c.subject); }}>{c.grade}{c.section}</Chip>)}
             {!classes.length && <Link href="/classes" className="text-sm font-bold text-brand-600">Add a section first →</Link>}</div>
           <Label>Grade</Label>
           <div className="flex gap-2">{[6, 7, 8].map((g) => <Chip key={g} on={grade === g} onClick={() => { setGrade(g); setChapterId(null); }}>Grade {g}</Chip>)}</div>
