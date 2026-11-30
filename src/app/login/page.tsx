@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
+import { StudentLogin } from "@/components/StudentLogin";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Logo } from "@/components/Logo";
@@ -17,6 +17,7 @@ const ERRORS: Record<string, string> = {
 export default function Login() {
   const router = useRouter();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [who, setWho] = useState<"teacher" | "student">("teacher");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -62,9 +63,16 @@ export default function Login() {
       </div>
 
       <div className="flex items-center justify-center px-5 py-10">
-        <form onSubmit={submit} className="w-full max-w-sm">
+        <div className="w-full max-w-sm">
           <Logo />
-          <h1 className="mt-8 text-3xl font-black">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
+          <div className="mt-6 grid grid-cols-2 rounded-[12px] border border-line bg-white p-1" role="tablist">
+            {([["teacher", "I'm a teacher"], ["student", "I'm a student"]] as const).map(([k, l]) => (
+              <button key={k} type="button" role="tab" aria-selected={who === k} onClick={() => setWho(k)} className={`h-11 rounded-[9px] text-sm font-extrabold ${who === k ? "bg-ink text-white" : "text-mute"}`}>{l}</button>
+            ))}
+          </div>
+          {who === "student" ? <div className="mt-6"><StudentLogin onDone={() => router.push("/s")} /></div> : (
+        <form onSubmit={submit}>
+          <h1 className="mt-6 text-3xl font-black">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
           <p className="mt-1 font-semibold text-ink/50">{mode === "signin" ? "Sign in to your teacher account." : "Free for teachers. Takes 30 seconds."}</p>
 
           <div className="mt-6 grid grid-cols-2 rounded-full bg-brand-50 p-1">
@@ -100,11 +108,8 @@ export default function Login() {
           {err && <p role="alert" className="mt-4 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-600">{err}</p>}
 
           <Button type="submit" size="lg" loading={busy} className="mt-6 w-full">{mode === "signin" ? "Sign in" : "Create account"}</Button>
-
-          <p className="mt-8 text-center text-sm font-semibold text-ink/50">
-            Are you a student? <Link href="/s" className="font-extrabold text-brand-600">Go to student login</Link>
-          </p>
-        </form>
+        </form>)}
+        </div>
       </div>
     </div>
   );

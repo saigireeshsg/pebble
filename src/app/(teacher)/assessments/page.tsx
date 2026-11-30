@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { Plus, PenLine } from "lucide-react";
+import { Plus, Megaphone } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Button, Empty, PageHeader, Spinner } from "@/components/ui";
-import { fmtDate } from "@/lib/constants";
-import { TopicBadge } from "@/lib/icons";
+import { fmtDate, waShareLink } from "@/lib/constants";
 import { TestCard, TestBrief, loadTestBriefs } from "@/components/Overview";
 import type { LiveViva } from "@/lib/section";
 
@@ -37,38 +36,31 @@ export default function Assessments() {
     return { id: r.id, title: r.title, status: r.status, due_at: r.due_at, share_code: r.share_code, chapter_id: r.chapter_id, created_at: r.created_at,
       roster: Array.from({ length: n }, (_, i) => String(i)), submitted: sub.map((t) => t.student_id), inProgress: [], toReview: sub.filter((t) => !t.reviewed_at).length, needsYou: 0, closed: closed(r) };
   };
-  const groups = useMemo(() => {
-    const list = (rows || []).filter((r) => r.status !== "draft" && (f === "all" || (f === "live" ? !closed(r) : f === "closed" ? closed(r) : false)));
-    const m = new Map<string, { label: string; items: Row[] }>();
-    for (const r of list) for (const ac of r.assessment_classes.length ? r.assessment_classes : [{ class_id: "none", classes: null }]) {
-      const key = ac.class_id; const label = ac.classes ? `${ac.classes.grade}${ac.classes.section}` : "No section";
-      if (!m.has(key)) m.set(key, { label, items: [] }); m.get(key)!.items.push(r);
-    }
-    return [...m.entries()].sort((a, b) => a[1].label.localeCompare(b[1].label));
-  }, [rows, f]); // eslint-disable-line react-hooks/exhaustive-deps
-  const drafts = (rows || []).filter((r) => r.status === "draft");
 
   if (!rows) return <Spinner />;
   return (
     <div>
-      <PageHeader title="Assessments" subtitle="By section. Open one to see every question and how each student answered." action={<Link href="/assessments/new"><Button><Plus className="h-5 w-5" /> New assessment</Button></Link>} />
+      <PageHeader title="Assessments" subtitle="Track live ones, then open results." action={<Link href="/assessments/new"><Button><Plus className="h-5 w-5" /> New assessment</Button></Link>} />
       <div className="mb-5 flex w-fit gap-1 rounded-[12px] border border-line bg-white p-1">
         {FILTERS.map(([k, l]) => <button key={k} onClick={() => setF(k)} className={clsx("h-9 rounded-[9px] px-4 text-sm font-bold", f === k ? "bg-ink text-white" : "text-mute")}>{l}</button>)}
       </div>
 
-      {f !== "draft" && (groups.length === 0 ? <Empty emoji="📝" title="Nothing here" text="Create an assessment from a section. It takes about 5 minutes." /> : (
-        <div className="space-y-7">
-          {groups.map(([key, g]) => (
-            <section key={key}>
-              <div className="mb-2 flex items-center gap-2">
-                <h2 className="text-lg font-extrabold">{g.label}</h2><span className="text-sm font-bold text-mute">{g.items.length} assessment{g.items.length > 1 ? "s" : ""}</span>
-              </div>
-              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{g.items.map((r) => <TestCard key={r.id} v={toViva(r)} brief={briefs[r.id]} chapter={r.ncert_chapters?.title} />)}</div>
-            </section>
-          ))}
-        </div>
-      ))}
-
+      {(() => {
+        const list = (rows || []).filter((r) => r.status !== "draft");
+        const live = list.filter((r) => !closed(r)), done = list.filter((r) => closed(r));
+        if (!list.length) return <Empty emoji="📝" title="No assessments yet" text="Create one and share the link on WhatsApp." />;
+        const origin = typeof window !== "undefined" ? location.origin : "";
+        return (<>
+          {f !== "closed" && live.length > 0 && <section className="mb-6"><h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-mute">Live · {live.length}</h2>
+            <div className="grid gap-3 md:grid-cols-2">{live.map((r) => { const v = toViva(r); const left = v.roster.length - v.submitted.length; return (
+              <div key={r.id} className="min-w-0">
+                <TestCard v={v} brief={briefs[r.id]} chapter={r.ncert_chapters?.title} />
+                {left > 0 && <a href={waShareLink(`Reminder: please finish the ${r.subject || ""} assessment "${r.title}" by ${fmtDate(r.due_at)}. Open: ${origin}/a/${r.share_code}`)} target="_blank" rel="noreferrer" className="mt-1.5 flex h-10 items-center justify-center gap-2 rounded-[10px] border border-line bg-white text-sm font-bold text-[#a86a04]"><Megaphone className="h-4 w-4" /> Remind {left} on WhatsApp</a>}
+              </div>); })}</div></section>}
+          {f !== "live" && <section><h2 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-mute">Results · {done.length}</h2>
+            <div className="grid gap-3 md:grid-cols-2">{done.map((r) => <TestCard key={r.id} v={toViva(r)} brief={briefs[r.id]} chapter={r.ncert_chapters?.title} />)}</div></section>}
+        </>);
+      })()}
     </div>
   );
 }

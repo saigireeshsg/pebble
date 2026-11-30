@@ -7,6 +7,7 @@ type In = {
   grade: number; subject: string; chapter: string; topics: string[]; blooms: string[]; difficulty: string;
   qtypes: string[]; count: number; totalMarks: number; prompt: string;
   replace?: { index: number; current: string[] };
+  slot?: { index: number; of: number; bloom: string; qtype: string; topic: string; marks: number };
 };
 export type GenQ = {
   text: string; qtype: string; bloom_level: string; marks: number; model_answer: string;
@@ -40,7 +41,8 @@ export async function POST(req: Request) {
   const t = await teacherFromRequest(req);
   if (!t) return json({ error: "unauthorized" }, 401);
   const b = (await req.json()) as In;
-  const one = !!b.replace;
+  const one = !!b.replace || !!b.slot;
+  const sl = b.slot;
   const ask = [
     `Grade ${b.grade} · ${b.subject} · CBSE / NCERT`,
     `Chapter: ${b.chapter}`,
@@ -48,7 +50,7 @@ export async function POST(req: Request) {
     `Bloom's levels to use: ${b.blooms.join(", ")}`,
     `Difficulty: ${b.difficulty}`,
     `Question types to use: ${b.qtypes.join(", ")}`,
-    one ? `Write exactly 1 NEW question to replace question ${b.replace!.index + 1}, worth ${Math.round(b.totalMarks / Math.max(1, b.count))} marks. It must be different from these existing questions: ${b.replace!.current.map((x, i) => `${i + 1}. ${x}`).join(" | ")}` : `Write exactly ${b.count} questions worth ${b.totalMarks} marks in total.`,
+    sl ? `Write exactly 1 question: number ${sl.index + 1} of ${sl.of} in this assessment. Bloom's level: ${sl.bloom}. Question type: ${sl.qtype}. Focus on: ${sl.topic}. Worth exactly ${sl.marks} marks. Make it clearly different from what the other ${sl.of - 1} questions (on other topics or levels) would ask.` : b.replace ? `Write exactly 1 NEW question to replace question ${b.replace!.index + 1}, worth ${Math.round(b.totalMarks / Math.max(1, b.count))} marks. It must be different from these existing questions: ${b.replace!.current.map((x, i) => `${i + 1}. ${x}`).join(" | ")}` : `Write exactly ${b.count} questions worth ${b.totalMarks} marks in total.`,
     `Teacher's instructions: ${b.prompt || "-"}`,
   ].join("\n");
   try {

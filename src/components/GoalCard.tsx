@@ -9,9 +9,9 @@ import { Button } from "./ui";
 const iso = (days: number) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
 
 /** Class average per assessment, from each student's history. */
-export function classPoints(d: SectionData): Pt[] {
+export function classPoints(d: SectionData, only?: Set<string>): Pt[] {
   const m = new Map<string, { date: string; s: number[] }>();
-  for (const g of Object.values(d.growth)) for (const v of g.vivas) if (v.status === "completed" && v.overall != null) {
+  for (const g of Object.values(d.growth)) for (const v of g.vivas) if (v.status === "completed" && v.overall != null && (!only || only.has(v.assessment_id))) {
     const e = m.get(v.assessment_id) || { date: v.date, s: [] }; e.s.push(v.overall); if (v.date < e.date) e.date = v.date; m.set(v.assessment_id, e);
   }
   return [...m.values()].map((e) => ({ date: e.date, score: Math.round(e.s.reduce((a, b) => a + b, 0) / e.s.length) }));

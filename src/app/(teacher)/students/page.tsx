@@ -5,7 +5,7 @@ import { listPairs, latestPair } from "@/lib/pairs";
 import { loadSection, SectionData } from "@/lib/section";
 import { EffortRing } from "@/lib/growth";
 import { Avatar, Button, Spinner } from "@/components/ui";
-import { C, ClassifiedStudents, MoversBoard } from "@/components/Overview";
+import { C, MoversBoard } from "@/components/Overview";
 import { Goal, STATUS, loadGoal, standing } from "@/lib/goals";
 import { weeklyPractice } from "@/components/GoalCard";
 
@@ -30,19 +30,18 @@ export default function Students() {
         <Link href={`/classes/${d.cls.id}`}><Button variant="secondary">Manage roster</Button></Link>
       </div>
       <MoversBoard students={students} growth={d.growth} onStudent={open} />
-      <ClassifiedStudents students={students} growth={d.growth} onStudent={open} />
       <div className="overflow-x-auto rounded-[14px] border border-line bg-white">
-        <table className="w-full min-w-[620px] text-sm">
-          <thead><tr className="text-left text-xs font-bold text-mute"><th className="px-4 py-3">Student</th><th>Baseline → now</th><th className="w-40">{goal ? `Goal ${goal.target_end}` : "Goal (set on Home)"}</th><th>Status</th><th>Practice · wk</th><th>Tests</th><th className="pr-4 text-right">Effort</th></tr></thead>
+        <table className="w-full text-sm">
+          <thead><tr className="text-left text-xs font-bold text-mute"><th className="px-4 py-3">Student</th><th>Baseline → now</th><th className="hidden w-40 sm:table-cell">{goal ? `Goal ${goal.target_end}` : "Goal"}</th><th className="pr-3">Status</th><th className="hidden md:table-cell">Practice</th><th className="hidden md:table-cell">Tests</th><th className="hidden pr-4 text-right lg:table-cell">Effort</th></tr></thead>
           <tbody>{students.map((s) => { const g = d.growth[s.id]; const x = st(s.id); const p = prac[s.id] || 0; return (
             <tr key={s.id} onClick={() => open(s.id)} className="cursor-pointer border-t border-line hover:bg-canvas/60">
-              <td className="px-4 py-2"><span className="flex items-center gap-2 font-bold"><Avatar name={s.name} size={30} mood={x?.status === "behind" ? -1 : 1} />{s.name}</span></td>
-              <td className="font-bold">{x ? <>{x.baseline} → {x.now} <span className="text-xs text-mute">/ {x.target}</span> <span className="text-xs" style={{ color: x.gain >= 0 ? C.green : C.red }}>{x.gain > 0 ? "+" : ""}{x.gain}</span></> : "–"}</td>
-              <td>{x && goal ? <span className="relative block h-2.5 rounded-full bg-[#eef0f4]"><span className="block h-full rounded-full" style={{ width: `${x.progress * 100}%`, background: STATUS[x.status].color }} /></span> : <span className="text-xs text-mute">–</span>}</td>
-              <td>{x ? <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ color: STATUS[x.status].color, background: STATUS[x.status].bg }}>{STATUS[x.status].label}</span> : <span className="text-xs text-mute">No test yet</span>}</td>
-              <td><span className="flex gap-0.5">{Array.from({ length: goal?.weekly_practice || 5 }, (_, i) => <span key={i} className="h-2.5 w-2.5 rounded-full" style={{ background: i < p ? "#f2a33a" : "#eef0f4" }} />)}</span></td>
-              <td><span className="flex gap-1">{(g?.vivas || []).filter((v) => v.status !== "open").slice(-6).map((v) => <span key={v.assessment_id} title={`${v.title}: ${v.overall ?? "missed"}`} className="h-5 w-2.5 rounded-sm" style={{ background: v.status === "missed" ? "#e5e7eb" : (v.overall ?? 0) >= 75 ? C.green : (v.overall ?? 0) >= 50 ? "#2f6fdf" : (v.overall ?? 0) >= 25 ? "#f2a33a" : C.red }} />)}</span></td>
-              <td className="pr-4"><span className="ml-auto block w-fit"><EffortRing value={g?.effort ?? null} size={30} /></span></td>
+              <td className="px-3 py-2"><span className="flex items-center gap-2 font-bold"><Avatar name={s.name} size={30} mood={x?.status === "behind" ? -1 : 1} />{s.name}</span></td>
+              <td className="whitespace-nowrap font-bold">{x ? <>{x.baseline} → {x.now} <span className="hidden text-xs text-mute sm:inline">/ {x.target}</span> <span className="text-xs" style={{ color: x.gain >= 0 ? C.green : C.red }}>{x.gain > 0 ? "+" : ""}{x.gain}</span></> : "–"}</td>
+              <td className="hidden sm:table-cell">{x && goal ? <span className="relative block h-2.5 rounded-full bg-[#eef0f4]"><span className="block h-full rounded-full" style={{ width: `${x.progress * 100}%`, background: STATUS[x.status].color }} /></span> : <span className="text-xs text-mute">–</span>}</td>
+              <td className="pr-3">{x ? <span className="whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold" style={{ color: STATUS[x.status].color, background: STATUS[x.status].bg }}>{STATUS[x.status].label}</span> : <span className="text-xs text-mute">No test yet</span>}</td>
+              <td className="hidden md:table-cell"><span className="flex gap-0.5">{Array.from({ length: goal?.weekly_practice || 5 }, (_, i) => <span key={i} className="h-2.5 w-2.5 rounded-full" style={{ background: i < p ? "#f2a33a" : "#eef0f4" }} />)}</span></td>
+              <td className="hidden md:table-cell"><span className="flex gap-1">{(g?.vivas || []).filter((v) => v.status !== "open").slice(-6).map((v) => <span key={v.assessment_id} title={`${v.title}: ${v.overall ?? "missed"}`} className="h-5 w-2.5 rounded-sm" style={{ background: v.status === "missed" ? "#e5e7eb" : (v.overall ?? 0) >= 75 ? C.green : (v.overall ?? 0) >= 50 ? "#2f6fdf" : (v.overall ?? 0) >= 25 ? "#f2a33a" : C.red }} />)}</span></td>
+              <td className="hidden pr-4 lg:table-cell"><span className="ml-auto block w-fit"><EffortRing value={g?.effort ?? null} size={30} /></span></td>
             </tr>); })}</tbody>
         </table>
       </div>

@@ -42,9 +42,18 @@ export default function StudentHome() {
     <div className="mx-auto min-h-screen max-w-md px-5 py-6">
       <div className="flex items-center justify-between"><Logo small /><button onClick={() => { setStudent(null); setS(null); setHome(null); }} className="flex items-center gap-1 text-sm font-bold text-mute"><LogOut className="h-4 w-4" /> Switch</button></div>
       <div className="mt-5 flex items-center gap-3"><Avatar name={s.name} size={52} /><div><p className="text-xl font-extrabold">Hi {s.name.split(" ")[0]}</p><p className="text-sm font-bold text-mute">Class {home?.student.class_label}</p></div></div>
+      {/* the one thing to do now */}
+      {tasks.filter(open).slice(0, 1).map((t) => (
+        <Link key={t.assessment_id} href={`/s/viva/${t.code}`} className="mt-5 block rounded-[18px] bg-brand-500 p-4 text-white shadow-[0_4px_0_0_var(--color-brand-700)] active:translate-y-0.5" data-testid="due-card">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-white/80">Do this now · due {fmtDate(t.due_at)}</p>
+          <p className="mt-1 text-xl font-extrabold leading-tight">{t.title}</p>
+          <p className="mt-1 text-sm text-white/85">{t.questions} questions · answer by speaking</p>
+          <span className="mt-3 flex h-12 items-center justify-center rounded-[12px] bg-white text-base font-extrabold text-brand-700">{t.state === "in_progress" ? "Continue" : "Start"}</span>
+        </Link>
+      ))}
       <MyGoal token={s.token} onPractice={() => setTab("practice")} />
       <div className="mt-5 grid grid-cols-2 rounded-[12px] border border-line bg-white p-1">
-        {(["assigned", "practice"] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={clsx("h-10 rounded-[9px] text-sm font-bold", tab === t ? "bg-ink text-white" : "text-mute")}>{t === "assigned" ? "Assigned" : "Practice"}</button>)}
+        {(["assigned", "practice"] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={clsx("h-11 rounded-[9px] text-sm font-bold", tab === t ? "bg-ink text-white" : "text-mute")}>{t === "assigned" ? "My tests" : "Practice"}</button>)}
       </div>
       <div className="mt-4 space-y-2">
         {tab === "assigned" && (!home ? <div className="h-20 animate-pulse rounded-[14px] bg-white" /> : tasks.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">Nothing assigned yet.</p> : tasks.map((t) => {

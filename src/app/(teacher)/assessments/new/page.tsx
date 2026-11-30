@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
-import { ArrowLeft, Check, Loader2, Mic, Pencil, RefreshCw, Send, Sparkles, Square, Trash2, Copy, Eye } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Mic, RefreshCw, Send, Sparkles, Square, Trash2, Copy, Eye } from "lucide-react";
 import { authedFetch, supabase } from "@/lib/supabase";
 import { useTeacher } from "@/components/TeacherContext";
 import { useRecorder, Waveform } from "@/components/useRecorder";
+import { useLiveDictation } from "@/components/useLiveDictation";
 import { StudentPreview } from "@/components/wizard/StudentPreview";
 import { Button, Modal } from "@/components/ui";
 import { TopicBadge } from "@/lib/icons";
@@ -82,7 +83,10 @@ export default function CreateAssessment() {
   const can = [!!classId && !!subject, !!chapterId, blooms.length > 0 && qtypes.length > 0, true, qs.length > 0][step];
   const body = useMemo(() => ({ grade, subject, chapter: chapter?.title || "", topics, blooms, difficulty, qtypes, count, totalMarks: marks, prompt }), [grade, subject, chapter, topics, blooms, difficulty, qtypes, count, marks, prompt]);
 
+  const addText = useCallback((t: string) => setPrompt((p) => (p ? p.trimEnd() + " " : "") + t), []);
+  const dict = useLiveDictation(addText);
   async function speak() {
+    if (dict.supported) { if (dict.on) dict.stop(); else dict.start(); return; }
     if (rec.state !== "recording") { await rec.start(); return; }
     const b = await rec.stop(); if (!b) return;
     setHearing(true);
@@ -90,15 +94,32 @@ export default function CreateAssessment() {
     const r = await authedFetch("/api/transcribe", { method: "POST", body: fd }); const d = await r.json().catch(() => ({}));
     setHearing(false); if (d.text) setPrompt((p) => (p ? p + " " : "") + d.text);
   }
+  /** Plan one slot per question (topic, Bloom's level, type, marks), then write them in parallel and show each as it lands. */
+  function plan() {
+    const t = topics.length ? topics : topicsAll.length ? topicsAll : [chapter?.title || ""];
+    const bl = [...blooms].sort((x, y) => BLOOMS.indexOf(x) - BLOOMS.indexOf(y));
+    const slots = Array.from({ length: count }, (_, i) => ({ index: i, of: count, bloom: bl[Math.min(bl.length - 1, Math.floor((i * bl.length) / count))], qtype: qtypes[i % qtypes.length], topic: t[i % t.length], marks: 0 }));
+    const w = slots.map((x) => 1 + BLOOMS.indexOf(x.bloom) * 0.5), W = w.reduce((p, q) => p + q, 0);
+    slots.forEach((x, i) => (x.marks = Math.max(1, Math.round((w[i] / W) * marks))));
+    slots[slots.length - 1].marks += marks - slots.reduce((p, x) => p + x.marks, 0);
+    return slots;
+  }
+  async function one(extra: object) {
+    const r = await authedFetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, ...extra }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.questions?.length) throw new Error(d.error || "failed");
+    return d.questions[0] as Q;
+  }
   async function create(index?: number) {
-    setErr(null); setGen(index ?? "all"); if (index == null) { setQs([]); setStep(4); }
-    const r = await authedFetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(index == null ? body : { ...body, replace: { index, current: qs.map((q) => q.text) } }) });
-    const d = await r.json().catch(() => ({})); setGen(null);
-    if (!r.ok || !d.questions?.length) { setErr(d.error || "Couldn't create questions. Try again."); return; }
-    if (index == null) { // reveal one by one, as if written in front of her
-      for (let i = 0; i < d.questions.length; i++) { await new Promise((res) => setTimeout(res, 350)); setQs((cur) => [...cur, d.questions[i]]); }
-    } else setQs((cur) => cur.map((q, i) => (i === index ? d.questions[0] : q)));
+    setErr(null);
+    if (index != null) { setGen(index); try { const q = await one({ replace: { index, current: qs.map((x) => x.text) } }); setQs((cur) => cur.map((x, i) => (i === index ? q : x))); } catch { setErr("Couldn't redo that question. Try again."); } setGen(null); return; }
+    setQs([]); setStep(4); setGen("all");
+    const slots = plan(); let failed = 0;
+    await Promise.all(slots.map(async (sl) => {
+      try { const q = await one({ slot: sl }); setQs((cur) => [...cur, { ...q, marks: sl.marks, ord: sl.index } as Q & { ord: number }].sort((x, y) => ((x as Q & { ord: number }).ord ?? 0) - ((y as Q & { ord: number }).ord ?? 0))); }
+      catch { failed++; }
+    }));
+    setGen(null); if (failed) setErr(`${failed} question${failed > 1 ? "s" : ""} couldn't be written. Tap “Redo all” or add more.`);
   }
   const upd = (i: number, patch: Partial<Q>) => setQs(qs.map((q, k) => (k === i ? { ...q, ...patch } : q)));
   const total = qs.reduce((n, q) => n + (Number(q.marks) || 0), 0);
@@ -140,7 +161,7 @@ export default function CreateAssessment() {
           <Label>Board</Label>
           <div className="flex gap-2"><Chip on onClick={() => {}}>CBSE</Chip><Chip on onClick={() => {}}>NCERT</Chip></div>
           <Label>Section</Label>
-          <div className="flex flex-wrap gap-2">{classes.map((c) => <Chip key={c.id} on={classId === c.id} onClick={() => { setClassId(c.id); setGrade(c.grade); if (c.subject) setSubject(c.subject); setChapterId(null); }}>{c.grade}{c.section}</Chip>)}
+          <div className="flex flex-wrap gap-2">{classes.map((c) => <Chip key={c.id} on={classId === c.id} onClick={() => { setClassId(c.id); if (c.grade !== grade || (c.subject && c.subject !== subject)) setChapterId(null); setGrade(c.grade); if (c.subject) setSubject(c.subject); }}>{c.grade}{c.section}</Chip>)}
             {!classes.length && <Link href="/classes" className="text-sm font-bold text-brand-600">Add a section first →</Link>}</div>
           <Label>Grade</Label>
           <div className="flex gap-2">{[6, 7, 8].map((g) => <Chip key={g} on={grade === g} onClick={() => { setGrade(g); setChapterId(null); }}>Grade {g}</Chip>)}</div>
@@ -177,10 +198,13 @@ export default function CreateAssessment() {
         {step === 3 && (<>
           <Label>What kind of assessment do you want?</Label>
           <p className="-mt-1 mb-2 text-xs text-mute">Type or speak. For example: “Check if they can explain digestion with a roti example. Include one diagram of the alimentary canal.”</p>
-          {rec.state === "recording" ? <div className="flex h-28 items-center rounded-[12px] bg-brand-50 px-3"><Waveform wave={rec.wave} height={50} /></div>
-            : <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={5} placeholder="Your instructions (optional)" className="w-full rounded-[12px] border border-line p-3 text-[16px] outline-none focus:border-brand-500" />}
-          <button onClick={speak} disabled={hearing} className={clsx("mt-2 flex h-11 items-center gap-2 rounded-[10px] px-4 text-sm font-bold", rec.state === "recording" ? "bg-[#e0484f] text-white" : "border border-line text-brand-600")}>
-            {hearing ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing what you said…</> : rec.state === "recording" ? <><Square className="h-4 w-4" /> Stop</> : <><Mic className="h-4 w-4" /> Speak instead</>}
+          {rec.state === "recording" ? <div className="flex h-28 items-center rounded-[12px] bg-brand-50 px-3"><Waveform wave={rec.wave} height={50} /></div> : (
+            <div className={clsx("rounded-[12px] border p-3", dict.on ? "border-[#e0484f] ring-2 ring-[#fdecec]" : "border-line")}>
+              <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={5} placeholder="Your instructions (optional)" className="w-full resize-none text-[16px] outline-none" />
+              {dict.live && <p className="text-[16px] italic text-mute">{dict.live}…</p>}
+            </div>)}
+          <button onClick={speak} disabled={hearing} className={clsx("mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-[12px] text-sm font-bold", dict.on || rec.state === "recording" ? "bg-[#e0484f] text-white" : "border border-line text-brand-600")}>
+            {hearing ? <><Loader2 className="h-4 w-4 animate-spin" /> Writing what you said…</> : dict.on || rec.state === "recording" ? <><Square className="h-4 w-4" /> Stop · words appear as you speak</> : <><Mic className="h-4 w-4" /> Speak your instructions</>}
           </button>
           <div className="mt-5 rounded-[12px] bg-canvas p-3 text-sm">
             <p className="font-extrabold">Summary</p>
@@ -193,36 +217,38 @@ export default function CreateAssessment() {
 
         {step === 4 && (<>
           {err && <p className="mb-3 rounded-[10px] bg-[#fdecec] px-3 py-2 text-sm font-bold text-[#e0484f]">{err}</p>}
-          {gen === "all" && <p className="flex items-center gap-2 font-bold text-brand-600"><Sparkles className="h-4 w-4 animate-pulse" /> Writing {count} questions from NCERT {chapter?.title}…</p>}
+          {gen === "all" && <p className="sticky top-2 z-10 mb-3 flex items-center gap-2 rounded-full bg-brand-50 px-3 py-2 text-sm font-bold text-brand-700"><Sparkles className="h-4 w-4 animate-pulse" /> AI is writing your questions · {qs.length} of {count} ready</p>}
           <div className="space-y-4">
             {qs.map((q, i) => (
-              <div key={i} className="animate-pop rounded-[14px] border border-line p-3.5" data-testid="gen-q">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-500 text-xs font-extrabold text-white">{i + 1}</span>
+              <div key={i} className="animate-pop" data-testid="gen-q">
+                {/* exactly what the student will see, editable in place */}
+                <div className="rounded-[22px] bg-ink p-1.5 shadow-sm">
+                  <div className="rounded-[17px] bg-canvas p-3">
+                    <div className="flex items-center justify-between text-[11px] font-extrabold"><span className="text-brand-600">{chapter?.title}</span><span className="rounded-full bg-white px-2 py-0.5 text-brand-700">Question {i + 1} of {count}</span></div>
+                    <div className="mt-2 rounded-[14px] bg-white p-3">
+                      <textarea value={q.text} onChange={(e) => upd(i, { text: e.target.value })} rows={Math.max(2, Math.ceil(q.text.length / 38))} aria-label={`Question ${i + 1}`}
+                        className="w-full resize-none rounded-[8px] text-[17px] font-extrabold leading-snug outline-none focus:bg-brand-50/40 focus:ring-2 focus:ring-brand-200" />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {q.image_url && <img src={q.image_url} alt="Diagram for this question" className="mt-2 w-full rounded-[10px] border border-line bg-white" />}
+                    </div>
+                    <div className="mt-2 flex flex-col items-center"><span className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 text-white"><Mic className="h-5 w-5" /></span><span className="mt-0.5 text-[10px] font-bold text-mute">Tap to answer · {secs}s</span></div>
+                  </div>
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 px-1">
                   <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-700">{q.bloom_level}</span>
                   <span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-bold text-mute">{q.qtype}</span>
-                  <span className="ml-auto rounded-full bg-[#e7f7ef] px-2 py-0.5 text-xs font-extrabold text-[#14a06b]">{q.marks} marks</span>
+                  <label className="ml-auto flex items-center gap-1 rounded-full bg-[#e7f7ef] px-2 py-0.5 text-xs font-extrabold text-[#14a06b]"><input type="number" min={1} max={20} value={q.marks} onChange={(e) => upd(i, { marks: +e.target.value })} className="w-8 bg-transparent text-right outline-none" aria-label="Marks" /> marks</label>
                 </div>
-                {edit === i ? (
-                  <div className="mt-2 space-y-2">
-                    <textarea value={q.text} onChange={(e) => upd(i, { text: e.target.value })} rows={3} className="w-full rounded-[10px] border border-line p-2 text-[16px]" />
-                    <textarea value={q.model_answer} onChange={(e) => upd(i, { model_answer: e.target.value })} rows={3} className="w-full rounded-[10px] border border-line p-2 text-[16px]" />
-                    <label className="flex items-center gap-2 text-sm font-bold">Marks <input type="number" min={1} max={20} value={q.marks} onChange={(e) => upd(i, { marks: +e.target.value })} className="h-10 w-20 rounded-[8px] border border-line px-2" /></label>
-                    <Button size="sm" onClick={() => setEdit(null)}><Check className="h-4 w-4" /> Done</Button>
-                  </div>
-                ) : <p className="mt-2 font-bold leading-snug">{q.text}</p>}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {q.image_url && <img src={q.image_url} alt="Diagram for this question" className="mt-2 w-full rounded-[10px] border border-line bg-white" />}
-                <details className="mt-2 rounded-[10px] bg-canvas px-3 py-2 text-sm" open={i === 0}>
+                <details className="mt-2 rounded-[12px] border border-line bg-white px-3 py-2 text-sm">
                   <summary className="cursor-pointer font-bold">Answer &amp; rubric</summary>
-                  <p className="mt-2"><b>Model answer:</b> {q.model_answer}</p>
+                  {edit === i ? <textarea value={q.model_answer} onChange={(e) => upd(i, { model_answer: e.target.value })} rows={4} className="mt-2 w-full rounded-[8px] border border-line p-2 text-[16px]" />
+                    : <p className="mt-2"><b>Model answer:</b> {q.model_answer} <button onClick={() => setEdit(i)} className="font-bold text-brand-600">Edit</button></p>}
                   <ul className="mt-2 space-y-1">{q.rubric.map((r, k) => <li key={k} className="flex gap-2"><span className="shrink-0 font-extrabold text-[#14a06b]">{r.marks}m</span>{r.criterion}</li>)}</ul>
                   {q.misconceptions.length > 0 && <p className="mt-2 text-[#e0484f]"><b>Listen for:</b> {q.misconceptions.join("; ")}</p>}
                 </details>
-                <div className="mt-2 flex gap-2">
-                  <Button size="sm" variant="secondary" onClick={() => setEdit(edit === i ? null : i)}><Pencil className="h-4 w-4" /> Edit</Button>
-                  <Button size="sm" variant="secondary" loading={gen === i} onClick={() => create(i)}><RefreshCw className="h-4 w-4" /> Redo</Button>
-                  <Button size="sm" variant="ghost" onClick={() => setQs(qs.filter((_, k) => k !== i))}><Trash2 className="h-4 w-4" /></Button>
+                <div className="mt-2 flex gap-2 px-1">
+                  <Button size="sm" variant="secondary" loading={gen === i} onClick={() => create(i)}><RefreshCw className="h-4 w-4" /> New question</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setQs(qs.filter((_, k) => k !== i))}><Trash2 className="h-4 w-4" /> Remove</Button>
                 </div>
               </div>
             ))}
