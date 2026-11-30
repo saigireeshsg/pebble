@@ -44,8 +44,7 @@ export function MyGoal({ token, onPractice }: { token: string; onPractice?: () =
       </div>
       {skills.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{skills.map((x) => { const up = x.b! - x.a! >= 0.3; return <span key={x.k} className="rounded-full px-2 py-0.5 text-[11px] font-bold" style={{ color: up ? "#14a06b" : "#5b6b86", background: up ? "#e7f7ef" : "#eef1f6" }}>{SKILL[x.k]} {up ? "↑" : "·"} {x.a!.toFixed(1)}→{x.b!.toFixed(1)}</span>; })}</div>}
       {(tests.length > 0 || prac.length > 0) && <div className="mt-3"><GoalChart g={st?.goal ?? g} pts={tests} pts2={prac} label="Tests" label2="Practice" height={150} /></div>}
-      <div className="mt-3 flex items-center gap-1.5 border-t border-line pt-3"><span className="text-xs font-bold text-mute">My pebbles</span>
-        <span className="flex flex-wrap gap-0.5">{Array.from({ length: Math.min(pebbles, 20) }, (_, i) => <span key={i} className="h-3 w-4 rounded-[50%]" style={{ background: ["#7c5cff", "#b9a6ff", "#f2a33a", "#14a06b"][i % 4] }} />)}</span><span className="ml-auto text-xs font-extrabold">{pebbles}</span></div>
+      <div className="mt-3 flex items-center gap-2 border-t border-line pt-3"><span className="h-3.5 w-5 rounded-[50%] bg-brand-500" /><span className="text-xs font-bold text-mute">Pebbles earned</span><span className="ml-auto text-sm font-extrabold">{pebbles}</span></div>
     </section></>
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
-import { ArrowLeft, Copy, Lock, Check, X, ExternalLink, Eye, ListChecks } from "lucide-react";
+import { ArrowLeft, Copy, Lock, Check, X, ExternalLink, Eye, ListChecks, Play, Pause } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Avatar, Button, Spinner, Toast } from "@/components/ui";
-import { DIMENSIONS, fmtDate } from "@/lib/constants";
+import { DIMENSIONS, fmtDate, waShareLink } from "@/lib/constants";
 import { TopicBadge } from "@/lib/icons";
 import { HealthRing } from "@/components/HealthRing";
 import { SkillRadar } from "@/components/SkillRadar";
@@ -105,22 +105,57 @@ export default function Results() {
         </span>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        {/* who to look at: accuracy against fluency */}
-        <section className="rounded-[14px] border border-line bg-white p-4">
-          <div className="flex items-center justify-between"><p className="font-extrabold">Who needs you</p><p className="text-xs text-mute">Tap a face</p></div>
-          <div className="relative mt-3 aspect-[4/3] rounded-[10px] bg-canvas">
-            <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 text-[11px] font-bold">
-              <span className="rounded-tl-[10px] bg-[#fff4dc] p-2 text-[#a86a04]">Knows it, can&apos;t say it</span><span className="rounded-tr-[10px] bg-[#e7f7ef] p-2 text-right text-[#14a06b]">Secure</span>
-              <span className="rounded-bl-[10px] bg-[#fdecec] p-2 pt-auto text-[#e0484f] [align-self:end]">Needs help</span><span className="rounded-br-[10px] bg-[#e6f0ff] p-2 text-right text-[#2f6fdf] [align-self:end]">Fluent, wrong idea</span>
-            </div>
-            {scored.map((s) => { const acc = dim(s.id, "knowledge") ?? 1, flu = dim(s.id, "fluency") ?? 1; return (
-              <button key={s.id} onClick={() => setOpen(s.id)} title={`${s.name}: accuracy ${acc.toFixed(1)}, fluency ${flu.toFixed(1)}`}
-                className={clsx("absolute -translate-x-1/2 translate-y-1/2 transition", hit && !hit.has(s.id) && "opacity-25")} style={{ left: `${12 + ((flu - 1) / 3) * 74}%`, bottom: `${14 + ((acc - 1) / 3) * 66}%` }}>
-                <Avatar name={s.name} size={34} mood={acc < 2 ? -1 : 1} /><span className="block text-center text-[10px] font-bold">{s.name.split(" ")[0]}</span>
-              </button>); })}
+      {/* results first: who submitted, their marks, and listen right here */}
+      <section className="overflow-hidden rounded-[14px] border border-line bg-white">
+        <div className="flex items-center gap-3 border-b border-line p-3.5">
+          <HealthRing value={students.length ? Math.round((done.length / students.length) * 100) : 0} size={48} stroke={5} sub={`${done.length}/${students.length}`} />
+          <div className="min-w-0 flex-1"><p className="font-extrabold">Submitted · {done.length}</p><p className="text-xs text-mute">Class average <b style={{ color: tone(avg).c }}>{avg ?? "–"}</b>{totalMarks ? ` · out of ${totalMarks} marks` : ""} · tap a name for details</p></div>
+        </div>
+        {done.length === 0 && <p className="p-4 text-sm text-mute">No one has submitted yet.</p>}
+        <ul className="divide-y divide-line">
+          {[...done].sort((x, y) => (byStudent[x.id].attempt_summaries?.overall_score ?? 999) - (byStudent[y.id].attempt_summaries?.overall_score ?? 999)).map((s) => {
+            const t = byStudent[s.id]; const v = t.attempt_summaries?.overall_score ?? null; const tn = tone(v);
+            const paths = t.answers.filter((x) => x.audio_path && !x.audio_path.startsWith("demo/")).sort((x, y) => (qs.find((q) => q.id === x.question_id)?.ord ?? 0) - (qs.find((q) => q.id === y.question_id)?.ord ?? 0)).map((x) => x.audio_path!);
+            return (
+              <li key={s.id} className={clsx("flex items-center gap-2.5 px-3.5 py-2.5", hit && !hit.has(s.id) && "opacity-30")}>
+                <button onClick={() => setOpen(s.id)} className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+                  <Avatar name={s.name} size={32} />
+                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{s.name}</span>
+                    <span className="flex gap-1 pt-0.5">{qs.map((q) => { const sc = ansScore(t.answers.find((x) => x.question_id === q.id)); return <span key={q.id} title={`Q${q.ord}: ${sc ?? "–"}`} className="h-1.5 w-5 rounded-full" style={{ background: sc == null ? "#e5e7eb" : tone(sc).c }} />; })}</span></span>
+                </button>
+                <span className="w-14 text-right"><span className="block text-base font-extrabold" style={{ color: tn.c }}>{v ?? "…"}</span>{v != null && totalMarks > 0 && <span className="block text-[10px] font-bold text-mute">{Math.round((v / 100) * totalMarks)}/{totalMarks}</span>}</span>
+                <PlayAll paths={paths} onNoAudio={() => setOpen(s.id)} />
+              </li>); })}
+        </ul>
+        {students.length > done.length && (
+          <div className="flex flex-wrap items-center gap-2 border-t border-line bg-canvas/60 px-3.5 py-2.5">
+            <span className="text-xs font-bold text-mute">Not yet · {students.length - done.length}</span>
+            <span className="flex flex-wrap -space-x-1.5">{students.filter((s) => !done.includes(s)).slice(0, 14).map((s) => <span key={s.id} title={s.name} className="rounded-full ring-2 ring-white"><Avatar name={s.name} size={24} mood={0} /></span>)}</span>
+            {!closed && <a href={waShareLink(`Reminder: please finish the ${a.subject || ""} assessment "${a.title}". Open: ${link}`)} target="_blank" rel="noreferrer" className="ml-auto text-xs font-bold text-[#a86a04]">Remind on WhatsApp</a>}
           </div>
-          <div className="mt-1 flex justify-between text-[11px] font-bold text-mute"><span>↑ Accuracy</span><span>Fluency →</span></div>
+        )}
+      </section>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        {/* who needs you: four boxes, no overlapping dots */}
+        <section className="rounded-[14px] border border-line bg-white p-4">
+          <p className="font-extrabold">Who needs you</p>
+          <p className="text-xs text-mute">Grouped by right ideas (accuracy) and how smoothly they spoke (flow)</p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {([["Needs help", "low accuracy · low flow", C.red, C.redBg, (x: number, y: number) => x < 2.5 && y < 2.5],
+               ["Knows it, can't say it", "good ideas · halting", C.amber, C.amberBg, (x: number, y: number) => x >= 2.5 && y < 2.5],
+               ["Fluent, wrong idea", "speaks well · wrong ideas", "#2f6fdf", "#e6f0ff", (x: number, y: number) => x < 2.5 && y >= 2.5],
+               ["Secure", "right ideas · clear", C.green, C.greenBg, (x: number, y: number) => x >= 2.5 && y >= 2.5]] as const).map(([l, sub, c, bg, f]) => {
+              const list = scored.filter((s) => f(dim(s.id, "knowledge") ?? 1, dim(s.id, "fluency") ?? 1));
+              return (
+                <div key={l} className="min-w-0 rounded-[12px] p-2.5" style={{ background: bg }}>
+                  <p className="flex items-center justify-between text-xs font-extrabold" style={{ color: c }}>{l}<span className="text-base">{list.length}</span></p>
+                  <p className="text-[10px] font-semibold" style={{ color: c, opacity: 0.8 }}>{sub}</p>
+                  <div className="mt-2 flex flex-wrap gap-1">{list.map((s) => (
+                    <button key={s.id} onClick={() => setOpen(s.id)} className={clsx("flex max-w-full items-center gap-1 rounded-full bg-white py-0.5 pl-0.5 pr-2 text-[11px] font-bold", hit && !hit.has(s.id) && "opacity-30")}>
+                      <Avatar name={s.name} size={20} /><span className="truncate">{s.name.split(" ")[0]}</span></button>))}</div>
+                </div>); })}
+          </div>
         </section>
 
         {/* common errors: tap to see who */}
@@ -134,25 +169,6 @@ export default function Results() {
           {hit && <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">{[...hit].map((sid) => <button key={sid} onClick={() => setOpen(sid)} className="flex items-center gap-1.5 rounded-full border border-line py-0.5 pl-0.5 pr-2.5 text-xs font-bold"><Avatar name={nameOf(sid)} size={24} mood={-1} />{nameOf(sid).split(" ")[0]}</button>)}</div>}
         </section>
       </div>
-
-      {/* students */}
-      <section className="rounded-[14px] border border-line bg-white">
-        <div className="flex items-center gap-4 border-b border-line p-4">
-          <HealthRing value={students.length ? Math.round((done.length / students.length) * 100) : 0} size={52} stroke={6} sub={`${done.length}/${students.length}`} />
-          <div><p className="font-extrabold">Results</p><p className="text-xs text-mute">Class average <b style={{ color: tone(avg).c }}>{avg ?? "–"}</b></p></div>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
-            <thead><tr className="text-left text-xs font-bold text-mute"><th className="px-4 py-2">Student</th>{qs.map((q) => <th key={q.id} className="text-center">Q{q.ord}</th>)}<th className="pr-4 text-right">Score</th></tr></thead>
-            <tbody>{students.map((s) => { const t = byStudent[s.id]; const sub = t?.status === "submitted"; const v = sub ? t.attempt_summaries?.overall_score ?? null : null; return (
-              <tr key={s.id} onClick={() => sub && setOpen(s.id)} className={clsx("border-t border-line", sub ? "cursor-pointer hover:bg-canvas/60" : "opacity-50", hit && !hit.has(s.id) && "opacity-30")}>
-                <td className="px-4 py-2"><span className="flex items-center gap-2 font-bold"><Avatar name={s.name} size={28} />{s.name}{!sub && <span className="text-xs font-semibold text-mute">{t ? "in progress" : "not started"}</span>}</span></td>
-                {qs.map((q) => { const sc = sub ? ansScore(t.answers.find((x) => x.question_id === q.id)) : null; const tn = tone(sc); return <td key={q.id} className="py-1.5 text-center"><span className="inline-grid h-7 w-10 place-items-center rounded-[7px] text-xs font-extrabold" style={{ color: tn.c, background: sc == null ? "transparent" : tn.bg }}>{sc ?? "–"}</span></td>; })}
-                <td className="pr-4 text-right text-base font-extrabold" style={{ color: tone(v).c }}>{v ?? "–"}{v != null && totalMarks > 0 && <span className="block text-[11px] font-bold text-mute">{Math.round((v / 100) * totalMarks)}/{totalMarks} marks</span>}</td>
-              </tr>); })}</tbody>
-          </table>
-        </div>
-      </section>
 
       {side && qs[side.i] && <TestPanel a={a} qs={qs} side={side} setSide={setSide} />}
       {open && byStudent[open] && <StudentPanel att={byStudent[open]} name={nameOf(open)} qs={qs} delta={null} assessmentId={id} onClose={() => setOpen(null)} />}
@@ -251,5 +267,27 @@ function StudentPanel({ att, name, qs, focus, delta, assessmentId, onClose }: { 
         <div className="mt-auto border-t border-line p-4"><Link href={`/assessments/${assessmentId}/review/${att.id}`}><Button variant="secondary" className="w-full"><ExternalLink className="h-4 w-4" /> Adjust scores</Button></Link></div>
       </aside>
     </div>
+  );
+}
+
+/** Plays a student's answers one after another, right in the list. */
+function PlayAll({ paths, onNoAudio }: { paths: string[]; onNoAudio: () => void }) {
+  const ref = useRef<HTMLAudioElement>(null);
+  const [urls, setUrls] = useState<string[] | null>(null);
+  const [k, setK] = useState(0);
+  const [on, setOn] = useState(false);
+  async function toggle() {
+    if (!paths.length) { onNoAudio(); return; }
+    if (on) { ref.current?.pause(); return; }
+    let u = urls;
+    if (!u) { const { data } = await supabase().storage.from("answers").createSignedUrls(paths, 3600); u = (data || []).map((d) => d.signedUrl).filter(Boolean) as string[]; setUrls(u); }
+    if (!u.length || !ref.current) { onNoAudio(); return; }
+    ref.current.src = u[k] || u[0]; ref.current.play();
+  }
+  return (
+    <button onClick={toggle} aria-label={paths.length ? "Play answers" : "Read answers"} className={clsx("flex h-9 shrink-0 items-center gap-1 rounded-full px-3 text-xs font-bold", paths.length ? "bg-brand-500 text-white" : "bg-canvas text-mute")}>
+      {paths.length ? (on ? <><Pause className="h-3.5 w-3.5" /> Q{k + 1}</> : <><Play className="h-3.5 w-3.5" /> Play</>) : "Read"}
+      <audio ref={ref} onPlay={() => setOn(true)} onPause={() => setOn(false)} onEnded={() => { if (urls && k + 1 < urls.length) { setK(k + 1); ref.current!.src = urls[k + 1]; ref.current!.play(); } else { setOn(false); setK(0); } }} />
+    </button>
   );
 }

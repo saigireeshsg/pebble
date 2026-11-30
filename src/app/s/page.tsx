@@ -23,6 +23,7 @@ export default function StudentHome() {
   const [chains, setChains] = useState<Chain[]>([]);
   const [earned, setEarned] = useState<{ total: number; by: Record<string, number> }>({ total: 0, by: {} });
   const [tab, setTab] = useState<"assigned" | "practice">("assigned");
+  const [all, setAll] = useState(false);
   const load = useCallback(async () => {
     const cur = getStudent(); setS(cur); if (!cur) return;
     const sb = supabase();
@@ -62,7 +63,7 @@ export default function StudentHome() {
         {(["assigned", "practice"] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={clsx("h-11 rounded-[9px] text-sm font-bold", tab === t ? "bg-ink text-white" : "text-mute")}>{t === "assigned" ? "My tests" : "Practice"}</button>)}
       </div>
       <div className="mt-4 space-y-2">
-        {tab === "assigned" && (!home ? <div className="h-20 animate-pulse rounded-[14px] bg-white" /> : tasks.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">Nothing assigned yet.</p> : tasks.map((t) => {
+        {tab === "assigned" && (!home ? <div className="h-20 animate-pulse rounded-[14px] bg-white" /> : tasks.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">Nothing assigned yet.</p> : (all ? tasks : tasks.slice(0, 4)).map((t) => {
           const open = t.state === "not_started" || t.state === "in_progress";
           const href = open ? `/s/viva/${t.code}` : t.released ? `/s/result/${t.assessment_id}` : null;
           const body = (
@@ -74,6 +75,7 @@ export default function StudentHome() {
             </div>);
           return href ? <Link key={t.assessment_id} href={href}>{body}</Link> : <div key={t.assessment_id}>{body}</div>;
         }))}
+        {tab === "assigned" && !all && tasks.length > 4 && <button onClick={() => setAll(true)} className="h-11 w-full rounded-[12px] border border-line bg-white text-sm font-bold text-brand-600">Show all {tasks.length} tests</button>}
         {tab === "practice" && <div className="flex items-center justify-between rounded-[14px] bg-[#fff4cc] px-4 py-3" data-testid="coin-total"><span className="text-sm font-bold text-[#8a5a00]">My coins · earn up to 10 per answer</span><span className="flex items-center gap-1.5 text-xl font-extrabold text-[#8a5a00]"><Coin size={22} /> {earned.total}</span></div>}
         {tab === "practice" && (chains.length === 0 ? <p className="rounded-[14px] bg-white p-5 text-center text-sm text-mute">No practice sets yet.</p> : chains.map((c) => (
           <Link key={c.id} href={`/s/practice/${c.id}`} className="flex items-center gap-3 rounded-[14px] border border-line bg-white p-3.5">
